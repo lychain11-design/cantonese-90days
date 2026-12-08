@@ -1,0 +1,457 @@
+{
+  "meta": {
+    "track": "ai_english",
+    "title": "90 天 AI 专业英语冲刺数据包",
+    "phases": [
+      "模块 1–2：模型架构、微调与对齐（Transformer、MoE、Post-training、RLHF/DPO、LoRA）",
+      "模块 3–4：推理部署、Agent 与工作流（Quantization、KV Cache、RAG、Tool Calling、MCP）",
+      "模块 5–6：评估基准、分布式系统与论文/工程表达（Ablation、Throughput、Trade-offs）"
+    ]
+  },
+  "vocab": [
+    {
+      "id": 201,
+      "day": "模块 1 · 模型架构",
+      "yue": "Transformer",
+      "jp": "/trænsˈfɔːrmər/",
+      "mando": "基于自注意力机制的序列建模架构",
+      "exYue": "Modern LLMs rely on the Transformer architecture to capture long-range dependencies.",
+      "exZh": "现代大语言模型依赖 Transformer 架构来捕捉长距离依赖关系。"
+    },
+    {
+      "id": 202,
+      "day": "模块 1 · 模型架构",
+      "yue": "Self-Attention",
+      "jp": "/ˌself əˈtenʃn/",
+      "mando": "自注意力机制（计算序列内部 Token 关联）",
+      "exYue": "Self-attention allows each token to weigh the relevance of every other token in the context.",
+      "exZh": "自注意力机制让每个 Token 都能衡量上下文中其他 Token 的相关程度。"
+    },
+    {
+      "id": 203,
+      "day": "模块 1 · 模型架构",
+      "yue": "Mixture of Experts (MoE)",
+      "jp": "/ˈmɪkstʃər əv ˈekspɜːrts/",
+      "mando": "混合专家模型（稀疏激活子网络以提升容量与效率）",
+      "exYue": "MoE routes each token to a subset of experts, reducing active FLOPs per token.",
+      "exZh": "MoE 将每个 Token 路由到部分专家网络，从而降低单 Token 的活跃计算量。"
+    },
+    {
+      "id": 204,
+      "day": "模块 1 · 模型架构",
+      "yue": "Context Window",
+      "jp": "/ˈkɑːntekst ˈwɪndoʊ/",
+      "mando": "上下文窗口（模型单次可处理的输入长度上限）",
+      "exYue": "A larger context window enables reasoning over entire codebases or long documents.",
+      "exZh": "更大的上下文窗口支持对整个代码库或长文档进行推理。"
+    },
+    {
+      "id": 205,
+      "day": "模块 1 · 模型架构",
+      "yue": "Tokenization",
+      "jp": "/ˌtoʊkənaɪˈzeɪʃn/",
+      "mando": "分词 / 词元化（将文本切分为模型可处理的子词单元）",
+      "exYue": "Efficient tokenization improves multilingual compression and speeds up sequence processing.",
+      "exZh": "高效的分词能提升多语言压缩率并加快序列处理速度。"
+    },
+    {
+      "id": 206,
+      "day": "模块 1 · 模型架构",
+      "yue": "Embeddings",
+      "jp": "/ɪmˈbedɪŋz/",
+      "mando": "词嵌入 / 向量表示（将离散符号映射为稠密语义向量）",
+      "exYue": "Semantic search retrieves relevant passages by comparing dense embeddings.",
+      "exZh": "语义检索通过比对稠密向量来召回相关段落。"
+    },
+    {
+      "id": 207,
+      "day": "模块 1 · 模型架构",
+      "yue": "Positional Encoding",
+      "jp": "/pəˈzɪʃənl ɪnˈkoʊdɪŋ/",
+      "mando": "位置编码（为序列注入顺序或相对位置信息）",
+      "exYue": "Rotary position embeddings help models generalize across varying sequence lengths.",
+      "exZh": "旋转位置编码有助于模型在不同序列长度间泛化。"
+    },
+    {
+      "id": 208,
+      "day": "模块 1 · 模型架构",
+      "yue": "Multimodal",
+      "jp": "/ˌmʌltiˈmoʊdl/",
+      "mando": "多模态（同时理解与生成文本、图像、音频、视频等）",
+      "exYue": "Native multimodal models process visual and audio streams within a unified space.",
+      "exZh": "原生多模态模型可在统一空间内处理视觉与音频流。"
+    },
+    {
+      "id": 209,
+      "day": "模块 1 · 模型架构",
+      "yue": "Reasoning / CoT",
+      "jp": "/ˈriːzənɪŋ · tʃeɪn əv θɔːt/",
+      "mando": "推理 / 思维链（分步拆解逻辑后再给出最终答案）",
+      "exYue": "Chain-of-thought reasoning significantly improves accuracy on math and coding tasks.",
+      "exZh": "思维链推理能显著提升数学与编程任务的准确率。"
+    },
+    {
+      "id": 210,
+      "day": "模块 1 · 模型架构",
+      "yue": "Hallucination",
+      "jp": "/həˌluːsɪˈneɪʃn/",
+      "mando": "幻觉（模型生成看似合理但违背事实或上下文的内容）",
+      "exYue": "Grounding responses in verified sources mitigates factual hallucination.",
+      "exZh": "将回答锚定在已核实信源上可缓解事实性幻觉。"
+    },
+    {
+      "id": 211,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Pre-training",
+      "jp": "/ˌpriː ˈtreɪnɪŋ/",
+      "mando": "预训练（在大规模无标注/弱监督语料上学习通用表征）",
+      "exYue": "Pre-training builds broad world knowledge and linguistic fluency.",
+      "exZh": "预训练构建广泛的世界知识与语言流畅度。"
+    },
+    {
+      "id": 212,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Post-training",
+      "jp": "/ˌpoʊst ˈtreɪnɪŋ/",
+      "mando": "后训练（预训练之后提升指令遵循、推理与安全性的阶段）",
+      "exYue": "Post-training transforms a base model into a helpful and reliable assistant.",
+      "exZh": "后训练将基座模型转化为有用且可靠的助手。"
+    },
+    {
+      "id": 213,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Supervised Fine-Tuning (SFT)",
+      "jp": "/ˌsuːpərvaɪzd ˈfaɪn tjuːnɪŋ/",
+      "mando": "监督微调（使用高质量指令-回答对调整模型行为）",
+      "exYue": "SFT teaches the model desired response formats and domain conventions.",
+      "exZh": "监督微调教会模型期望的回答格式与领域规范。"
+    },
+    {
+      "id": 214,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "RLHF",
+      "jp": "/ˌɑːr el eɪtʃ ˈef/",
+      "mando": "基于人类反馈的强化学习（对齐偏好、礼貌性与安全性）",
+      "exYue": "RLHF aligns model outputs with human preferences where rules alone fall short.",
+      "exZh": "RLHF 在单靠规则难以覆盖的场景下使模型输出符合人类偏好。"
+    },
+    {
+      "id": 215,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Direct Preference Optimization (DPO)",
+      "jp": "/dəˈrekt ˈprefərəns ˌɑːptɪməˈzeɪʃn/",
+      "mando": "直接偏好优化（绕过显式奖励模型直接从偏好对优化策略）",
+      "exYue": "DPO simplifies preference alignment compared to multi-stage RLHF pipelines.",
+      "exZh": "相比多阶段 RLHF 流程，DPO 简化了偏好对齐。"
+    },
+    {
+      "id": 216,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "LoRA / QLoRA",
+      "jp": "/ˈloʊrə · ˈkjuː loʊrə/",
+      "mando": "低秩适配 / 量化低秩微调（冻结主干参数仅训练少量增量矩阵）",
+      "exYue": "LoRA enables parameter-efficient adaptation on consumer GPUs.",
+      "exZh": "LoRA 支持在消费级 GPU 上进行参数高效微调。"
+    },
+    {
+      "id": 217,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Overfitting & Generalization",
+      "jp": "/ˌoʊvərˈfɪtɪŋ · ˌdʒenrələˈzeɪʃn/",
+      "mando": "过拟合与泛化能力（死记训练数据 vs 应对未见新输入）",
+      "exYue": "Strong generalization ensures reliable performance on unseen evaluation splits.",
+      "exZh": "强大的泛化能力确保在未见过的评测集上依然表现可靠。"
+    },
+    {
+      "id": 218,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Benchmark & Evaluation",
+      "jp": "/ˈbentʃmɑːrk · ɪˌvæljuˈeɪʃn/",
+      "mando": "基准测试与评估（衡量模型能力、鲁棒性与退化情况）",
+      "exYue": "We combine automated benchmarks with human evals to avoid overfitting metrics.",
+      "exZh": "我们将自动化基准测试与人工评估结合，避免过度拟合单一指标。"
+    },
+    {
+      "id": 219,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Synthetic Data",
+      "jp": "/sɪnˈθetɪk ˈdeɪtə/",
+      "mando": "合成数据（由模型或程序生成用于训练与评测的数据）",
+      "exYue": "Curated synthetic data helps fill coverage gaps in niche domains.",
+      "exZh": "经过筛选的合成数据有助于填补细分领域的覆盖空白。"
+    },
+    {
+      "id": 220,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Alignment",
+      "jp": "/əˈlaɪnmənt/",
+      "mando": "对齐（使模型目标与人类意图、规范及安全边界保持一致）",
+      "exYue": "Safety alignment reduces harmful outputs under adversarial prompts.",
+      "exZh": "安全对齐可降低模型在对抗性提示词下的有害输出。"
+    },
+    {
+      "id": 221,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Inference",
+      "jp": "/ˈɪnfərəns/",
+      "mando": "推理（使用已训练模型对新输入生成预测或输出）",
+      "exYue": "Optimizing inference cost is critical for high-traffic production services.",
+      "exZh": "优化推理成本对高并发生产服务至关重要。"
+    },
+    {
+      "id": 222,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Latency & Throughput",
+      "jp": "/ˈleɪtənsi · ˈθruːpʊt/",
+      "mando": "延迟与吞吐量（单次响应耗时 vs 单位时间总处理量）",
+      "exYue": "Streaming reduces perceived latency while batching boosts overall throughput.",
+      "exZh": "流式输出降低感知延迟，而批处理能提升整体吞吐量。"
+    },
+    {
+      "id": 223,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Quantization",
+      "jp": "/ˌkwɑːntəˈzeɪʃn/",
+      "mando": "量化（降低权重或激活值数值精度如 FP16/INT8/INT4 以省显存）",
+      "exYue": "4-bit quantization shrinks memory footprint with minimal quality loss.",
+      "exZh": "4-bit 量化可在极小质量损失下压缩显存占用。"
+    },
+    {
+      "id": 224,
+      "day": "模块 3 · 推理与部署",
+      "yue": "KV Cache",
+      "jp": "/keɪ viː kæʃ/",
+      "mando": "键值缓存（缓存注意力层历史 Key/Value 避免重复计算）",
+      "exYue": "KV cache management becomes a primary memory bottleneck for long contexts.",
+      "exZh": "在长上下文场景下，KV 缓存管理会成为主要的显存瓶颈。"
+    },
+    {
+      "id": 225,
+      "day": "模块 3 · 推理与部署",
+      "yue": "RAG",
+      "jp": "/ɑːr eɪ dʒiː/",
+      "mando": "检索增强生成（先检索外部知识库再结合上下文生成回答）",
+      "exYue": "RAG keeps answers up to date without retraining the underlying model.",
+      "exZh": "RAG 无需重新训练底层模型即可保持回答时效性。"
+    },
+    {
+      "id": 226,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Chunking & Reranking",
+      "jp": "/ˈtʃʌŋkɪŋ · ˌriːˈræŋkɪŋ/",
+      "mando": "分块与重排（切分文档块并对初筛结果精排序）",
+      "exYue": "Semantic chunking and reranking improve precision in noisy knowledge bases.",
+      "exZh": "语义分块与重排能提升嘈杂知识库中的检索精准度。"
+    },
+    {
+      "id": 227,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Temperature & Top-p",
+      "jp": "/ˈtemprətʃər · tɑːp piː/",
+      "mando": "温度与核采样（控制输出随机性、多样性与确定性）",
+      "exYue": "Lower temperature is preferred for deterministic extraction and code generation.",
+      "exZh": "结构化抽取与代码生成通常倾向于使用较低的 Temperature。"
+    },
+    {
+      "id": 228,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Speculative Decoding",
+      "jp": "/ˈspekjələtɪv diˈkoʊdɪŋ/",
+      "mando": "投机解码（用小草稿模型并行提议多个 Token 再由大模型校验）",
+      "exYue": "Speculative decoding accelerates autoregressive decoding without changing output distribution.",
+      "exZh": "投机解码在不改变输出分布的前提下加速自回归解码。"
+    },
+    {
+      "id": 229,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Observability & Guardrails",
+      "jp": "/ˌɑːbzɜːrvəˈbɪləti · ˈɡɑːrdreɪlz/",
+      "mando": "可观测性与护栏（监控链路指标、Trace 与输入输出安全拦截）",
+      "exYue": "Guardrails validate structured schemas and block prompt injection attempts.",
+      "exZh": "护栏机制可校验结构化输出并拦截提示词注入攻击。"
+    },
+    {
+      "id": 230,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Trade-off",
+      "jp": "/ˈtreɪd ɔːf/",
+      "mando": "权衡取舍（在准确率、延迟、成本与复杂度之间做工程决策）",
+      "exYue": "Every system design involves a trade-off between accuracy, cost, and latency.",
+      "exZh": "每个系统设计都涉及准确率、成本与延迟之间的权衡。"
+    },
+    {
+      "id": 231,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "AI Agent",
+      "jp": "/ˌeɪ aɪ ˈeɪdʒənt/",
+      "mando": "智能体（能够感知目标、规划步骤、调用工具并闭环执行的系统）",
+      "exYue": "An autonomous agent plans subtasks, invokes tools, and iterates on errors.",
+      "exZh": "自主智能体能够规划子任务、调用工具并根据报错迭代修正。"
+    },
+    {
+      "id": 232,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Tool Calling",
+      "jp": "/tuːl ˈkɔːlɪŋ/",
+      "mando": "工具调用（让模型按规范参数触发外部 API 或代码）",
+      "exYue": "Tool calling lets the model query databases and external APIs reliably.",
+      "exZh": "工具调用让模型能够可靠地查询数据库与外部 API。"
+    },
+    {
+      "id": 233,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Planning & Reflection",
+      "jp": "/ˈplænɪŋ · rɪˈflekʃn/",
+      "mando": "规划与反思（拆解复杂任务并在执行后自我检查修正）",
+      "exYue": "Reflection steps catch edge-case bugs before final delivery.",
+      "exZh": "反思步骤能在最终交付前发现边界情况的缺陷。"
+    },
+    {
+      "id": 234,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "MCP",
+      "jp": "/em siː piː/",
+      "mando": "模型上下文协议（标准化连接数据源、工具与上下文的开放协议）",
+      "exYue": "MCP standardizes how agents connect to local files, repos, and external services.",
+      "exZh": "MCP 标准化了智能体连接本地文件、代码库与外部服务的方式。"
+    },
+    {
+      "id": 235,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Human-in-the-Loop",
+      "jp": "/ˈhjuːmən ɪn ðə luːp/",
+      "mando": "人在回路（关键或高风险操作需人工确认后再继续执行）",
+      "exYue": "Human-in-the-loop approval is essential before executing destructive actions.",
+      "exZh": "在执行破坏性操作前，人在回路审批至关重要。"
+    },
+    {
+      "id": 236,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Orchestration & Workflow",
+      "jp": "/ˌɔːrkɪˈstreɪʃn · ˈwɜːrkfloʊ/",
+      "mando": "编排与工作流（将多步提示词、检索、代码与工具串联成可控流程）",
+      "exYue": "Deterministic workflow orchestration keeps multi-step pipelines predictable.",
+      "exZh": "确定性的工作流编排可保持多步流水线的可预测性。"
+    },
+    {
+      "id": 237,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Context Engineering",
+      "jp": "/ˈkɑːntekst ˌendʒɪˈnɪrɪŋ/",
+      "mando": "上下文工程（动态组织系统指令、记忆、检索片段与工具定义）",
+      "exYue": "Effective context engineering provides the right information without cluttering the prompt.",
+      "exZh": "高效的上下文工程能在不塞满冗余信息的前提下提供恰当上下文。"
+    },
+    {
+      "id": 238,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Prompt Injection",
+      "jp": "/prɑːmpt ɪnˈdʒekʃn/",
+      "mando": "提示词注入（恶意文本劫持模型指令并诱导越权行为）",
+      "exYue": "Untrusted external documents must be isolated to prevent prompt injection.",
+      "exZh": "不可信的外部文档必须加以隔离，以防提示词注入。"
+    },
+    {
+      "id": 239,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Fallback & Retry",
+      "jp": "/ˈfɔːlbæk · ˈriːtraɪ/",
+      "mando": "降级与重试（遇到超时、限流或低置信度时的兜底策略）",
+      "exYue": "Graceful fallback to a lighter model keeps availability during peak traffic.",
+      "exZh": "在流量高峰时优雅降级到轻量模型可保障服务可用性。"
+    },
+    {
+      "id": 240,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "State & Memory",
+      "jp": "/steɪt · ˈmeməri/",
+      "mando": "状态与记忆（跨轮次或跨会话维护短期工作记忆与长期知识）",
+      "exYue": "Persistent memory lets the assistant recall user preferences across sessions.",
+      "exZh": "持久化记忆让助手能在跨会话中记住用户偏好。"
+    },
+    {
+      "id": 241,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Ablation Study",
+      "jp": "/æbˈleɪʃn ˈstʌdi/",
+      "mando": "消融实验（逐一移除或替换组件以验证各模块贡献）",
+      "exYue": "Ablation studies confirm that reranking contributes most to recall precision.",
+      "exZh": "消融实验证实重排模块对召回精准度的贡献最大。"
+    },
+    {
+      "id": 242,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Baseline & Outperform",
+      "jp": "/ˈbeɪslaɪn · ˌaʊtpərˈfɔːrm/",
+      "mando": "基线与超越（对比参考模型并体现显著优势）",
+      "exYue": "Our pipeline consistently outperforms strong baselines across reasoning benchmarks.",
+      "exZh": "我们的流水线在各项推理基准上均稳定超越强基线。"
+    },
+    {
+      "id": 243,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Precision, Recall & F1",
+      "jp": "/prɪˈsɪʒn · ˈriːkɔːl · ef wʌn/",
+      "mando": "精确率、召回率与 F1 分数（检索与分类任务核心指标）",
+      "exYue": "High recall prevents missing relevant context, while precision reduces noise.",
+      "exZh": "高召回率避免遗漏相关上下文，而精确率可降低噪声。"
+    },
+    {
+      "id": 244,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Bottleneck",
+      "jp": "/ˈbɑːtlnek/",
+      "mando": "瓶颈（限制整体系统性能或扩展性的关键环节）",
+      "exYue": "Memory bandwidth is often the bottleneck during autoregressive token generation.",
+      "exZh": "在自回归 Token 生成阶段，显存带宽往往是主要瓶颈。"
+    }
+  ],
+  "dialogues": [
+    {
+      "title": "情景一：架构评审（System Design & Trade-offs）",
+      "lines": [
+        {
+          "speaker": "Tech Lead",
+          "yue": "For our document Q&A assistant, should we start with RAG or fine-tune a smaller model?",
+          "jp": "/fər ˈaʊər ˈdɑːkjumənt kjuː ænd eɪ əˈsɪstənt, ʃʊd wi stɑːrt wɪð ɑːr eɪ dʒiː ɔːr faɪn tjuːn ə ˈsmɔːlər ˈmɑːdl?/",
+          "zh": "对于我们的文档问答助手，我们应该先从 RAG 做起，还是微调一个小模型？"
+        },
+        {
+          "speaker": "ML Engineer",
+          "yue": "I recommend starting with RAG plus reranking because our knowledge base updates daily and requires source citations.",
+          "jp": "/aɪ ˌrekəˈmend ˈstɑːrtɪŋ wɪð ɑːr eɪ dʒiː plʌs ˌriːˈræŋkɪŋ bɪˈkɔːz ˈaʊər ˈnɑːlɪdʒ beɪs ˌʌpˈdeɪts ˈdeɪli ænd rɪˈkwaɪərz sɔːrs ˌsaɪˈteɪʃnz./",
+          "zh": "我建议先上 RAG 加上重排，因为我们的知识库每天都在更新，而且需要引用来源。"
+        },
+        {
+          "speaker": "Tech Lead",
+          "yue": "Makes sense. What is the main trade-off on latency and cost?",
+          "jp": "/meɪks sens. wʌt ɪz ðə meɪn ˈtreɪd ɔːf ɑːn ˈleɪtənsi ænd kɑːst?/",
+          "zh": "有道理。在延迟和成本上的主要权衡是什么？"
+        },
+        {
+          "speaker": "ML Engineer",
+          "yue": "Retrieval adds around 80 milliseconds, so we should cache frequent queries and stream the final answer.",
+          "jp": "/rɪˈtriːvl ˈædz əˈraʊnd ˈeɪti ˌmɪliˈsekəndz, soʊ wi ʃʊd kæʃ ˈfriːkwənt ˈkwɪriz ænd striːm ðə ˈfaɪnl ˈænsər./",
+          "zh": "检索会增加大约 80 毫秒延迟，所以我们需要缓存高频查询并对最终回答做流式输出。"
+        }
+      ]
+    },
+    {
+      "title": "情景二：Agent 工具调用与安全护栏（Agent & Guardrails）",
+      "lines": [
+        {
+          "speaker": "Product Eng",
+          "yue": "Our agent now calls internal APIs via tool calling, but I am worried about prompt injection from untrusted emails.",
+          "jp": "/ˈaʊər ˈeɪdʒənt naʊ kɔːlz ɪnˈtɜːrnl ˌeɪ piː ˈaɪz viːˈɑː tuːl ˈkɔːlɪŋ, bʌt aɪ æm ˈwɜːrid əˈbaʊt prɑːmpt ɪnˈdʒekʃn frʌm ʌnˈtrʌstɪd ˈiːmeɪlz./",
+          "zh": "我们的 Agent 现在通过工具调用访问内部 API，但我担心来自不可信邮件的提示词注入。"
+        },
+        {
+          "speaker": "Safety Lead",
+          "yue": "Good catch. We should add input/output guardrails and require human-in-the-loop approval for write actions.",
+          "jp": "/ɡʊd kætʃ. wi ʃʊd æd ˈɪnpʊt ˈaʊtpʊt ˈɡɑːrdreɪlz ænd rɪˈkwaɪər ˈhjuːmən ɪn ðə luːp əˈpruːvl fər raɪt ˈækʃnz./",
+          "zh": "抓得好。我们应该加上输入输出护栏，并对写操作要求人工确认审批。"
+        }
+      ]
+    }
+  ]
+}
