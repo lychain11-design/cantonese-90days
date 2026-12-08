@@ -3,9 +3,10 @@
     "track": "cantonese",
     "title": "90 天粤语熟练冲刺数据包",
     "phases": [
-      "Day 1–30：语音与高频骨架（九声六调、粤拼、高频词与基础句型）",
-      "Day 31–60：场景语块与听力脱敏（点餐、出行、租房、职场语块与跟读）",
-      "Day 61–90：高阶表达与全真沉浸（地道俚语、委婉表达与港式职场实战）"
+      "Day 1–15：语音骨架、九声六调、高频代词/副词/动词与礼貌日常",
+      "Day 16–30：点餐购物、交通出行、租房居家、职场沟通与进阶句型",
+      "Day 31–60：地道场景语块、高频语气助词、饮食/就医/生活脱敏与跟读",
+      "Day 61–90：港式地道俚语、高阶职场/谈判表达、委婉拒绝与全真对话实战"
     ]
   },
   "vocab": [
@@ -1124,6 +1125,312 @@
       "mando": "拍板定案、落实",
       "exYue": "呢个版本已经拍板落实咗。",
       "exZh": "这个版本已经拍板落实了。"
+    },
+    {
+      "id": 125,
+      "day": "Day 16–30 · 数字时间",
+      "yue": "一至十 / 百 / 千 / 万",
+      "jp": "jat1-sap6 / baak3 / cin1 / maan6",
+      "mando": "1到10 / 百 / 千 / 万",
+      "exYue": "呢件衫二百八蚊。",
+      "exZh": "这件衣服二百八十块钱。"
+    },
+    {
+      "id": 126,
+      "day": "Day 16–30 · 数字时间",
+      "yue": "半点 / 几个字 / 几点钟",
+      "jp": "bun3 dim2 / gei2 go3 zi6 / gei2 dim2 zung1",
+      "mando": "半点 / 几分钟 / 几点钟",
+      "exYue": "而家三点半，差唔多收工。",
+      "exZh": "现在三点半，差不多下班了。"
+    },
+    {
+      "id": 127,
+      "day": "Day 16–30 · 数字时间",
+      "yue": "星期一至日 / 礼拜",
+      "jp": "sing1 kei4 jat1-jat6 / lai5 baai3",
+      "mando": "周一到周日 / 星期",
+      "exYue": "下个礼拜三开会。",
+      "exZh": "下周三开会。"
+    },
+    {
+      "id": 128,
+      "day": "Day 16–30 · 购物生活",
+      "yue": "打折 / 减价",
+      "jp": "daa2 zit3 / gaam2 gaa3",
+      "mando": "打折 / 降价",
+      "exYue": "呢排做紧减价，好抵买。",
+      "exZh": "最近在做降价促销，很划算。"
+    },
+    {
+      "id": 129,
+      "day": "Day 16–30 · 购物生活",
+      "yue": "退货 / 换货",
+      "jp": "teoi3 fo3 / wun6 fo3",
+      "mando": "退货 / 换货",
+      "exYue": "唔啱着可唔可以换货？",
+      "exZh": "不合穿可不可以换货？"
+    },
+    {
+      "id": 130,
+      "day": "Day 16–30 · 购物生活",
+      "yue": "单据 / 发票",
+      "jp": "daan1 geoi3 / faat3 piu3",
+      "mando": "收据 / 发票",
+      "exYue": "唔该，畀张单我报销。",
+      "exZh": "劳驾，给我一张单据报销。"
+    },
+    {
+      "id": 131,
+      "day": "Day 16–30 · 居家生活",
+      "yue": "瞓觉 / 起身",
+      "jp": "fan3 gaau3 / hei2 san1",
+      "mando": "睡觉 / 起床",
+      "exYue": "今晚早啲瞓觉，听日早起身。",
+      "exZh": "今晚早点睡觉，明天早起。"
+    },
+    {
+      "id": 132,
+      "day": "Day 16–30 · 居家生活",
+      "yue": "煲水 / 煲汤",
+      "jp": "bou1 seoi2 / bou1 tong1",
+      "mando": "烧水 / 煲汤",
+      "exYue": "阿妈今晚煲咗靓汤。",
+      "exZh": "妈妈今晚煲了靓汤。"
+    },
+    {
+      "id": 133,
+      "day": "Day 16–30 · 居家生活",
+      "yue": "关窗 / 开灯",
+      "jp": "gwaan1 coeng1 / hoi1 dang1",
+      "mando": "关窗 / 开灯",
+      "exYue": "出街记得关窗同熄灯。",
+      "exZh": "出门记得关窗和关灯。"
+    },
+    {
+      "id": 134,
+      "day": "Day 16–30 · 职场沟通",
+      "yue": "Send 畀我 / 转发",
+      "jp": "sen1 bei2 ngo5 / zyun2 faat3",
+      "mando": "发给我 / 转发",
+      "exYue": "份文件麻烦 Send 畀我。",
+      "exZh": "那份文件麻烦发给我。"
+    },
+    {
+      "id": 135,
+      "day": "Day 16–30 · 职场沟通",
+      "yue": "核对 / 确认",
+      "jp": "hat6 deoi3 / kok3 jing6",
+      "mando": "核对 / 确认",
+      "exYue": "数字我再核对一次先。",
+      "exZh": "数字我再核对一次先。"
+    },
+    {
+      "id": 136,
+      "day": "Day 16–30 · 职场沟通",
+      "yue": "汇报 / 同步",
+      "jp": "wui6 bou3 / tung4 bou6",
+      "mando": "汇报 / 同步进度",
+      "exYue": "下昼两点我哋同步下进度。",
+      "exZh": "下午两点我们同步一下进度。"
+    },
+    {
+      "id": 137,
+      "day": "Day 31–60 · 场景语块",
+      "yue": "唔使客气 / 唔使唔该",
+      "jp": "m4 sai2 haak3 hei3 / m4 sai2 m4 goi1",
+      "mando": "不用客气 / 不用谢",
+      "exYue": "小事一桩，唔使唔该。",
+      "exZh": "小事一桩，不用谢。"
+    },
+    {
+      "id": 138,
+      "day": "Day 31–60 · 场景语块",
+      "yue": "真係㗎？",
+      "jp": "zan1 hai6 gaa3?",
+      "mando": "真的假的？",
+      "exYue": "听日放假？真係㗎？",
+      "exZh": "明天放假？真的假的？"
+    },
+    {
+      "id": 139,
+      "day": "Day 31–60 · 场景语块",
+      "yue": "点算好呀？",
+      "jp": "dim2 syun3 hou2 aa3?",
+      "mando": "怎么办呀？",
+      "exYue": "落雨又冇带遮，点算好呀？",
+      "exZh": "下雨又没带伞，怎么办呀？"
+    },
+    {
+      "id": 140,
+      "day": "Day 31–60 · 场景语块",
+      "yue": "冇晒办法",
+      "jp": "mou5 saai3 baan6 faat3",
+      "mando": "实在没办法",
+      "exYue": "系统坏咗，真係冇晒办法。",
+      "exZh": "系统坏了，真是没办法。"
+    },
+    {
+      "id": 141,
+      "day": "Day 31–60 · 场景语块",
+      "yue": "睇吓先啦",
+      "jp": "tai2 haa5 sin1 laa1",
+      "mando": "先看看再说吧",
+      "exYue": "呢个方案睇吓先啦，唔好急住定。",
+      "exZh": "这个方案先看看吧，别急着定。"
+    },
+    {
+      "id": 142,
+      "day": "Day 31–60 · 场景语块",
+      "yue": "一齐努力",
+      "jp": "jat1 cai4 nou5 lik6",
+      "mando": "一起加油努力",
+      "exYue": "今个月冲刺，大家一齐努力！",
+      "exZh": "这个月冲刺，大家一起加油！"
+    },
+    {
+      "id": 143,
+      "day": "Day 31–60 · 语气助词",
+      "yue": "啦 / 喇",
+      "jp": "laa1 / laa3",
+      "mando": "吧 / 了(祈使或变化)",
+      "exYue": "行啦，走啦！",
+      "exZh": "行啦，走吧！"
+    },
+    {
+      "id": 144,
+      "day": "Day 31–60 · 语气助词",
+      "yue": "呀 / 啊",
+      "jp": "aa3 / aa1",
+      "mando": "啊 / 呢(疑问或缓和)",
+      "exYue": "你去边度呀？",
+      "exZh": "你去哪里呀？"
+    },
+    {
+      "id": 145,
+      "day": "Day 31–60 · 语气助词",
+      "yue": "㗎",
+      "jp": "gaa3",
+      "mando": "的呢 / 嘛(肯定或反问)",
+      "exYue": "好食㗎，你试下啦。",
+      "exZh": "挺好吃的，你尝尝吧。"
+    },
+    {
+      "id": 146,
+      "day": "Day 31–60 · 生活就医",
+      "yue": "睇医生 / 食药",
+      "jp": "tai2 ji1 sang1 / sik6 joek6",
+      "mando": "看医生 / 吃药",
+      "exYue": "有啲感冒，记得睇医生同食药。",
+      "exZh": "有点感冒，记得看医生和吃药。"
+    },
+    {
+      "id": 147,
+      "day": "Day 31–60 · 生活就医",
+      "yue": "头晕 / 喉咙痛",
+      "jp": "tau4 wan4 / hau4 lung4 tung3",
+      "mando": "头晕 / 喉咙痛",
+      "exYue": "熬夜太多，今日有啲头晕。",
+      "exZh": "熬夜太多，今天有点头晕。"
+    },
+    {
+      "id": 148,
+      "day": "Day 31–60 · 生活就医",
+      "yue": "预约 / 排队",
+      "jp": "joek6 joeng6 / paai4 deoi2",
+      "mando": "预约 / 排队",
+      "exYue": "去之前最好预约定先。",
+      "exZh": "去之前最好先预约好。"
+    },
+    {
+      "id": 149,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "发开口梦",
+      "jp": "faat3 hoi1 hau2 mung6",
+      "mando": "说大话、痴人说梦",
+      "exYue": "一日做完十个项目？唔好发开口梦啦。",
+      "exZh": "一天做完十个项目？别说大话啦。"
+    },
+    {
+      "id": 150,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "交足戏",
+      "jp": "gaau1 zuk1 hei3",
+      "mando": "做足表面功夫、很投入",
+      "exYue": "开会时佢表现得好交足戏。",
+      "exZh": "开会时他表现得非常投入。"
+    },
+    {
+      "id": 151,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "水皮 / 渣",
+      "jp": "seoi2 pei4 / zaa1",
+      "mando": "很差劲、不靠谱",
+      "exYue": "呢个草案太水皮，要推翻重做。",
+      "exZh": "这个草案太差劲，要推翻重做。"
+    },
+    {
+      "id": 152,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "辣手 / 棘手",
+      "jp": "laat6 sau2 / gik1 sau2",
+      "mando": "棘手、难缠",
+      "exYue": "呢个 Bug 几棘手，要慢慢排查。",
+      "exZh": "这个 Bug 挺棘手的，得慢慢排查。"
+    },
+    {
+      "id": 153,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "兜圈 / 游花园",
+      "jp": "dau1 hyun1 / jau4 faa1 jyun4",
+      "mando": "绕圈子、说话不直接",
+      "exYue": "有话直讲，唔好游花园。",
+      "exZh": "有话直说，别绕圈子。"
+    },
+    {
+      "id": 154,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "攞景 / 赠兴",
+      "jp": "lo2 ging2 / zang6 hing1",
+      "mando": "扫兴、泼冷水",
+      "exYue": "啱啱启动项目，唔好讲呢啲攞景。",
+      "exZh": "刚启动项目，别说这些扫兴的话。"
+    },
+    {
+      "id": 155,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "收风 / 探口风",
+      "jp": "sau1 fung1 / taam3 hau2 fung1",
+      "mando": "打听消息 / 摸底",
+      "exYue": "我哋先同客户收下风先。",
+      "exZh": "我们先跟客户摸一下底。"
+    },
+    {
+      "id": 156,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "食糊 / 赢晒",
+      "jp": "sik6 wu4 / jeng4 saai3",
+      "mando": "大获全胜、拿下",
+      "exYue": "今次竞标我哋食糊喇！",
+      "exZh": "这次竞标我们拿下了！"
+    },
+    {
+      "id": 157,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "企硬 / 撑住",
+      "jp": "kei5 ngaang6 / caang3 zyu6",
+      "mando": "坚持立场 / 撑住",
+      "exYue": "底线一定要企硬，唔可以随便让步。",
+      "exZh": "底线一定要坚持住，不能随便让步。"
+    },
+    {
+      "id": 158,
+      "day": "Day 61–90 · 地道俚语与职场",
+      "yue": "好嘢 / 正",
+      "jp": "hou2 je5 / zeng3",
+      "mando": "太棒了、赞",
+      "exYue": "呢个方案真係正！",
+      "exZh": "这个方案真是太棒了！"
     }
   ],
   "dialogues": [
@@ -1235,6 +1542,64 @@
           "yue": "冇问题，呢单嘢交畀我。阵间七点搞掂晒就一齐收工返屋企，辛苦晒！",
           "jp": "mou5 man6 tai4, ni1 daan1 je5 gaau1 bei2 ngo5. zan6 gaan1 cat1 dim2 gaau2 dim6 saai3 zau6 jat1 cai4 sau1 gung1 faan1 uk1 kei2, san1 fu2 saai3!",
           "zh": "没问题，这件事交给我。待会儿七点全部搞定就一起下班回家，辛苦了！"
+        }
+      ]
+    },
+    {
+      "title": "情景四：租房看楼与日常居家（生活居住）",
+      "lines": [
+        {
+          "speaker": "租客",
+          "yue": "你好，请问呢间房而家仲喺度租紧未呀？冷气同热水炉正唔正常？",
+          "jp": "nei5 hou2, cing2 man6 ni1 gaan1 fong2 ji4 gaa1 zung6 hai2 dou6 zou1 gan2 mei6 aa3? laang5 hei3 tung4 jit6 seoi2 lou4 zeng3 m4 zeng3 soeng4?",
+          "zh": "你好，请问这间房现在还在出租吗？空调和热水器正常吗？"
+        },
+        {
+          "speaker": "业主",
+          "yue": "仲有租呀！冷气啱啱洗完，热水炉都好正常。呢度静得嚟又近地铁站，行五分钟就到。",
+          "jp": "zung6 jau5 zou1 aa3! laang5 hei3 ngaam1 ngaam1 sai2 jyun4, jit6 seoi2 lou4 dou1 hou2 zeng3 soeng4. ni1 dou6 zing6 dak1 lei4 jau6 gan6 dei6 tit3 zaam6, haang4 ng5 fan1 zung1 zau6 dou3.",
+          "zh": "还在租！空调刚洗完，热水器也很正常。这里安静又靠近地铁站，走五分钟就到。"
+        },
+        {
+          "speaker": "租客",
+          "yue": "几好喎，不过我成日喺屋企做嘢，网速快唔快呀？月租包唔包水电管理费？",
+          "jp": "gei2 hou2 wo3, bat1 gwo3 ngo5 seng4 jat6 hai2 uk1 kei2 zou6 je5, mong5 cuk1 faai3 m4 faai3 aa3? jyut6 zou1 baau1 m4 baau1 seoi2 din6 gun2 lei5 fai3?",
+          "zh": "挺好的，不过我经常在家工作，网速快不快？月租包不包含水电物业费？"
+        },
+        {
+          "speaker": "业主",
+          "yue": "包管理费同千兆宽带，水电就按表收。如果你啱心水，我哋可以倾下签约细节。",
+          "jp": "baau1 gun2 lei5 fai3 tung4 cin1 siu6 fun1 daai2, seoi2 din6 zau6 on3 biu2 sau1. jyu4 gwo2 nei5 ngaam1 sam1 seoi2, ngo5 dei6 ho2 ji5 king1 haa5 cim1 joek3 sai3 zit3.",
+          "zh": "包物业费和千兆宽带，水电就按表收。如果你合心意，我们可以聊聊签约细节。"
+        }
+      ]
+    },
+    {
+      "title": "情景五：项目卡点与跨部门协调（港式职场）",
+      "lines": [
+        {
+          "speaker": "项目经理",
+          "yue": "而家上线时间紧，后端接口仲未齐，大家睇下点算好？",
+          "jp": "ji4 gaa1 soeng5 sin3 si4 gaan3 gan2, hau6 dyun1 zip3 hau2 zung6 mei6 cai4, daai6 gaa1 tai2 haa5 dim2 syun3 hou2?",
+          "zh": "现在上线时间紧，后端接口还没齐，大家看怎么办？"
+        },
+        {
+          "speaker": "研发 A",
+          "yue": "不如先用 Mock 数据跑通前端流程，等接口一好就立刻联调，唔好等晒先开工。",
+          "jp": "bat1 jyu4 sin1 jung6 Mock sou3 geoi3 paau2 tung1 cin4 dyun1 lau4 cing4, dang2 zip3 hau2 jat1 hou2 zau6 lik6 hak1 lyun4 diu6, m4 hou2 dang2 saai3 sin1 hoi1 gung1.",
+          "zh": "不如先用 Mock 数据跑通前端流程，等接口一好就立刻联调，别等全部齐了再开工。"
+        },
+        {
+          "speaker": "项目经理",
+          "yue": "呢招几好！不过要同测试部同步埋，唔好畀佢哋食死猫，责任要写清楚。",
+          "jp": "ni1 ziu1 gei2 hou2! bat1 gwo3 jiu3 tung4 caak3 si3 bou6 tung4 bou6 maai4, m4 hou2 bei2 keoi5 dei6 sik6 sei2 maau1, zaak3 jam6 jiu3 se2 cing1 co2.",
+          "zh": "这招挺好！不过要跟测试部同步好，别让他们背黑锅，责任要写清楚。"
+        },
+        {
+          "speaker": "研发 A",
+          "yue": "明白，我阵间就发份同步说明入群，大家一齐执生搞掂佢！",
+          "jp": "ming4 baak6, ngo5 zan6 gaan1 zau6 faat3 fan6 tung4 bou6 syut3 ming4 jap6 kwan4, daai6 gaa1 jat1 cai4 zap1 sang1 gaau2 dim6 keoi5!",
+          "zh": "明白，我待会儿就发份同步说明进群，大家一起灵活应对搞定它！"
         }
       ]
     }

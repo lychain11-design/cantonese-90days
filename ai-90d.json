@@ -3,9 +3,9 @@
     "track": "ai_english",
     "title": "90 天 AI 专业英语冲刺数据包",
     "phases": [
-      "模块 1–2：模型架构、微调与对齐（Transformer、MoE、Post-training、RLHF/DPO、LoRA）",
-      "模块 3–4：推理部署、Agent 与工作流（Quantization、KV Cache、RAG、Tool Calling、MCP）",
-      "模块 5–6：评估基准、分布式系统与论文/工程表达（Ablation、Throughput、Trade-offs）"
+      "模块 1–2：模型架构、预训练、微调与偏好对齐（Transformer、MoE、SFT、RLHF/DPO、LoRA）",
+      "模块 3–4：推理优化、KV Cache、RAG、Agent 与 MCP 工作流",
+      "模块 5–6：分布式训练、评测基准、系统可靠性与论文/评审表达"
     ]
   },
   "vocab": [
@@ -404,6 +404,114 @@
       "mando": "瓶颈（限制整体系统性能或扩展性的关键环节）",
       "exYue": "Memory bandwidth is often the bottleneck during autoregressive token generation.",
       "exZh": "在自回归 Token 生成阶段，显存带宽往往是主要瓶颈。"
+    },
+    {
+      "id": 245,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Perplexity & Pass@k",
+      "jp": "/pərˈpleksəti · pæs æt keɪ/",
+      "mando": "困惑度与 Pass@k（语言建模流畅度 vs 代码/推理采样通过率）",
+      "exYue": "We report Pass@1 and Pass@5 alongside perplexity to measure reasoning reliability.",
+      "exZh": "我们在报告困惑度的同时给出 Pass@1 与 Pass@5，以衡量推理可靠性。"
+    },
+    {
+      "id": 246,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Data Contamination",
+      "jp": "/ˈdeɪtə kənˌtæmɪˈneɪʃn/",
+      "mando": "数据污染（评测集样本意外混入训练集导致分数虚高）",
+      "exYue": "Contamination checks verify that benchmark gains are not caused by memorization.",
+      "exZh": "数据污染检查可验证基准测试提升并非来自死记硬背。"
+    },
+    {
+      "id": 247,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Error Analysis & Failure Mode",
+      "jp": "/ˈerər əˈnæləsɪs · ˈfeɪljər moʊd/",
+      "mando": "误差分析与失效模式（系统归类模型出错原因与边界）",
+      "exYue": "Systematic error analysis revealed that multi-hop retrieval was the main failure mode.",
+      "exZh": "系统的误差分析显示，多跳检索是主要的失效模式。"
+    },
+    {
+      "id": 248,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Statistically Significant",
+      "jp": "/ˌstætɪˈstɪkli sɪɡˈnɪfɪkənt/",
+      "mando": "统计显著的（结果差异不太可能由随机波动导致）",
+      "exYue": "The improvement over the baseline is statistically significant across five seeds.",
+      "exZh": "在五个随机种子下，相对基线的提升具有统计显著性。"
+    },
+    {
+      "id": 249,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Empirical Findings",
+      "jp": "/ɪmˈpɪrɪkl ˈfaɪndɪŋz/",
+      "mando": "实证发现（基于实验与真实观测得出的结论）",
+      "exYue": "Our empirical findings align with theoretical scaling predictions.",
+      "exZh": "我们的实证发现与理论扩展律预测相吻合。"
+    },
+    {
+      "id": 250,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Out-of-Distribution (OOD)",
+      "jp": "/ˌaʊt əv ˌdɪstrɪˈbjuːʃn/",
+      "mando": "分布外（输入分布偏离训练或常见分布的场景）",
+      "exYue": "Testing on OOD prompts exposes brittleness before production rollout.",
+      "exZh": "在分布外提示词上测试可在上线前暴露模型的脆弱性。"
+    },
+    {
+      "id": 251,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Tensor / Pipeline / Data Parallelism",
+      "jp": "/ˈtensər · ˈpaɪplaɪn · ˈdeɪtə ˈpærəlelɪzəm/",
+      "mando": "张量并行 / 流水线并行 / 数据并行（多卡多机切分模型与数据策略）",
+      "exYue": "Combining tensor and data parallelism scales training across GPU clusters.",
+      "exZh": "结合张量并行与数据并行可在 GPU 集群上扩展训练规模。"
+    },
+    {
+      "id": 252,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Continuous Batching",
+      "jp": "/kənˈtɪnjuəs ˈbætʃɪŋ/",
+      "mando": "连续批处理（按请求/Token 粒度动态插入与释放批次以提升 GPU 利用率）",
+      "exYue": "Continuous batching keeps GPUs busy despite variable output lengths.",
+      "exZh": "即使输出长度参差不齐，连续批处理也能让 GPU 保持高利用率。"
+    },
+    {
+      "id": 253,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Time to First Token (TTFT)",
+      "jp": "/taɪm tuː fɜːrst ˈtoʊkən/",
+      "mando": "首字延迟（用户发出请求到收到第一个输出 Token 的耗时）",
+      "exYue": "Prefill optimization directly lowers TTFT in interactive chat applications.",
+      "exZh": "预填充优化可直接降低交互式对话应用的首字延迟。"
+    },
+    {
+      "id": 254,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Time Per Output Token (TPOT)",
+      "jp": "/taɪm pər ˈaʊtpʊt ˈtoʊkən/",
+      "mando": "每输出 Token 耗时（解码阶段生成后续每个 Token 的平均时间）",
+      "exYue": "Lower TPOT makes streaming responses feel smooth and responsive.",
+      "exZh": "更低的 TPOT 让流式输出体验更加流畅及时。"
+    },
+    {
+      "id": 255,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Idempotency & Rate Limiting",
+      "jp": "/ˌaɪdəmˈpoʊtənsi · reɪt ˈlɪmɪtɪŋ/",
+      "mando": "幂等性与限流（重试不产生重复副作用 + 保护下游免受突发流量冲击）",
+      "exYue": "Tool execution must be idempotent and rate-limited to prevent duplicate side effects.",
+      "exZh": "工具执行必须具备幂等性与限流机制，以防止重复产生副作用。"
+    },
+    {
+      "id": 256,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Evaluation Harness",
+      "jp": "/ɪˌvæljuˈeɪʃn ˈhɑːrnɪs/",
+      "mando": "自动化评测框架（统一运行数据集、提示词、模型与打分器的测试脚手架）",
+      "exYue": "A reproducible evaluation harness prevents regressions whenever prompts or models change.",
+      "exZh": "可复现的评测框架可在每次修改提示词或模型时防止效果回退。"
     }
   ],
   "dialogues": [
@@ -450,6 +558,23 @@
           "yue": "Good catch. We should add input/output guardrails and require human-in-the-loop approval for write actions.",
           "jp": "/ɡʊd kætʃ. wi ʃʊd æd ˈɪnpʊt ˈaʊtpʊt ˈɡɑːrdreɪlz ænd rɪˈkwaɪər ˈhjuːmən ɪn ðə luːp əˈpruːvl fər raɪt ˈækʃnz./",
           "zh": "抓得好。我们应该加上输入输出护栏，并对写操作要求人工确认审批。"
+        }
+      ]
+    },
+    {
+      "title": "情景三：线上延迟排查与评测回归（Inference & Eval）",
+      "lines": [
+        {
+          "speaker": "SRE / Infra",
+          "yue": "P99 latency spiked after we increased the max context length, especially TTFT during peak hours.",
+          "jp": "/piː ˈnaɪnti naɪn ˈleɪtənsi spaɪkt ˈæftər wi ɪnˈkriːst ðə mæks ˈkɑːntekst leŋθ, ɪˈspeʃəli tiː tiː ef tiː ˈdjʊrɪŋ piːk ˈaʊərz./",
+          "zh": "调大最大上下文长度后，P99 延迟飙升，尤其是高峰期的首字延迟（TTFT）。"
+        },
+        {
+          "speaker": "ML Engineer",
+          "yue": "Longer prompts increase prefill compute and KV cache pressure. Let's enable prefix caching and run our evaluation harness to check quality.",
+          "jp": "/ˈlɔːŋɡər prɑːmpts ɪnˈkriːs ˌpriːˈfɪl kəmˈpjuːt ænd keɪ viː kæʃ ˈpreʃər. lets ɪˈneɪbl ˈpriːfɪks ˈkæʃɪŋ ænd rʌn ˈaʊər ɪˌvæljuˈeɪʃn ˈhɑːrnɪs tuː tʃek ˈkwɑːləti./",
+          "zh": "更长的提示词会增加预填充计算量和 KV 缓存压力。我们先开启前缀缓存，并跑一遍评测框架检查效果。"
         }
       ]
     }
