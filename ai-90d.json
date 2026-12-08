@@ -512,6 +512,2184 @@
       "mando": "自动化评测框架（统一运行数据集、提示词、模型与打分器的测试脚手架）",
       "exYue": "A reproducible evaluation harness prevents regressions whenever prompts or models change.",
       "exZh": "可复现的评测框架可在每次修改提示词或模型时防止效果回退。"
+    },
+    {
+      "id": 257,
+      "day": "模块 1 · 模型架构",
+      "yue": "Positional Encoding / RoPE",
+      "jp": "/pəˈzɪʃənl ɪnˈkoʊdɪŋ/",
+      "mando": "位置编码 / 旋转位置编码（注入序列顺序信息）",
+      "exYue": "Rotary Position Embedding (RoPE) enables better length extrapolation in modern LLMs.",
+      "exZh": "旋转位置编码（RoPE）使现代大模型具备更好的长度外推能力。"
+    },
+    {
+      "id": 258,
+      "day": "模块 1 · 模型架构",
+      "yue": "Tokenizer / Subword",
+      "jp": "/ˈtoʊkənaɪzər/",
+      "mando": "分词器 / 子词切分（将文本映射为离散词表 ID）",
+      "exYue": "A high-fertility tokenizer can inflate inference latency and API costs for non-English text.",
+      "exZh": "高切分率的分词器会增加非英语文本的推理延迟和 API 成本。"
+    },
+    {
+      "id": 259,
+      "day": "模块 1 · 模型架构",
+      "yue": "Emergent Abilities",
+      "jp": "/ɪˈmɜːrdʒənt əˈbɪlətiz/",
+      "mando": "涌现能力（模型规模跨越阈值后突然显现的复杂推理能力）",
+      "exYue": "Chain-of-thought reasoning often manifests as an emergent ability in larger foundation models.",
+      "exZh": "思维链推理通常在更大规模的基础模型中表现为一种涌现能力。"
+    },
+    {
+      "id": 260,
+      "day": "模块 1 · 模型架构",
+      "yue": "Multimodal Fusion",
+      "jp": "/ˌmʌltiˈmoʊdl ˈfjuːʒn/",
+      "mando": "多模态融合（联合对齐文本、图像、音频与视频表征）",
+      "exYue": "Early multimodal fusion allows native cross-modal reasoning without separate captioning steps.",
+      "exZh": "早期多模态融合支持原生的跨模态推理，无需单独的图像描述步骤。"
+    },
+    {
+      "id": 261,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "RLHF / DPO",
+      "jp": "/ˌɑːr el eɪtʃ ˈef / ˌdiː piː ˈoʊ/",
+      "mando": "基于人类反馈的强化学习 / 直接偏好优化",
+      "exYue": "DPO simplifies alignment by optimizing human preferences directly without training a separate reward model.",
+      "exZh": "DPO 无需训练独立的奖励模型即可直接优化人类偏好，从而简化了对齐流程。"
+    },
+    {
+      "id": 262,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Catastrophic Forgetting",
+      "jp": "/ˌkætəˈstrɒfɪk fərˈɡetɪŋ/",
+      "mando": "灾难性遗忘（微调新任务时丢失原有通用能力）",
+      "exYue": "Mixing general-purpose replay data during SFT helps mitigate catastrophic forgetting.",
+      "exZh": "在监督微调期间混入通用回放数据有助于缓解灾难性遗忘。"
+    },
+    {
+      "id": 263,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Synthetic Data Distillation",
+      "jp": "/sɪnˈθetɪk ˈdeɪtə ˌdɪstɪˈleɪʃn/",
+      "mando": "合成数据蒸馏（用强模型生成高质量数据训练小模型）",
+      "exYue": "Synthetic data distillation boosts reasoning performance on domain-specific math and coding tasks.",
+      "exZh": "合成数据蒸馏提升了小模型在特定领域数学和编程任务上的推理表现。"
+    },
+    {
+      "id": 264,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Reward Hacking",
+      "jp": "/rɪˈwɔːrd ˈhækɪŋ/",
+      "mando": "奖励黑客/刷分（模型钻奖励函数漏洞而非真正完成意图）",
+      "exYue": "Over-optimizing a proxy reward model often leads to reward hacking and verbose responses.",
+      "exZh": "过度优化代理奖励模型往往会导致奖励刷分和冗长啰嗦的回复。"
+    },
+    {
+      "id": 265,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Quantization (INT4 / FP8)",
+      "jp": "/ˌkwɒntɪˈzeɪʃn/",
+      "mando": "模型量化（降低权重或激活值精度以减少显存占用）",
+      "exYue": "FP8 quantization preserves near-lossless accuracy while significantly improving inference throughput.",
+      "exZh": "FP8 量化在显著提升推理吞吐量的同时保持了近乎无损的精度。"
+    },
+    {
+      "id": 266,
+      "day": "模块 3 · 推理与部署",
+      "yue": "TTFT (Time to First Token)",
+      "jp": "/taɪm tə fɜːrst ˈtoʊkən/",
+      "mando": "首字延迟（从发送请求到收到第一个输出 Token 的时间）",
+      "exYue": "Streaming responses and prompt caching dramatically reduce perceived TTFT for end users.",
+      "exZh": "流式输出和提示词缓存能显著降低终端用户感知到的首字延迟。"
+    },
+    {
+      "id": 267,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Test-Time Compute",
+      "jp": "/test taɪm kəmˈpjuːt/",
+      "mando": "测试时计算扩展（在推理阶段分配更多思考步数换取更高准确率）",
+      "exYue": "Scaling test-time compute enables reasoning models to verify hypotheses before answering.",
+      "exZh": "扩展测试时计算使推理模型能够在作答前验证假设。"
+    },
+    {
+      "id": 268,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Agentic Workflow",
+      "jp": "/əˈdʒentɪk ˈwɜːrkfloʊ/",
+      "mando": "智能体工作流（包含规划、工具调用、反思与迭代的闭环系统）",
+      "exYue": "An agentic workflow outperforms zero-shot prompting by iteratively critiquing and refining code.",
+      "exZh": "智能体工作流通过迭代审视和改进代码，表现优于零样本提示。"
+    },
+    {
+      "id": 269,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Function Calling / Tool Use",
+      "jp": "/ˈfʌŋkʃn ˈkɔːlɪŋ/",
+      "mando": "函数调用 / 工具使用（模型输出结构化参数以触发外部 API）",
+      "exYue": "Reliable function calling requires strict JSON schema adherence and clear parameter descriptions.",
+      "exZh": "可靠的函数调用需要严格遵循 JSON Schema 以及清晰的参数描述。"
+    },
+    {
+      "id": 270,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Model Context Protocol (MCP)",
+      "jp": "/ˈmɒdl ˈkɒntekst ˈproʊtəkɒl/",
+      "mando": "模型上下文协议（标准化连接模型与外部数据源/工具的开放协议）",
+      "exYue": "MCP standardizes how AI assistants connect to local files, databases, and enterprise tools.",
+      "exZh": "MCP 标准化了 AI 助手连接本地文件、数据库和企业工具的方式。"
+    },
+    {
+      "id": 271,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Hybrid Retrieval & Reranking",
+      "jp": "/ˈhaɪbrɪd rɪˈtriːvl/",
+      "mando": "混合检索与重排序（结合向量语义检索与 BM25 关键词检索）",
+      "exYue": "Adding a cross-encoder reranker after hybrid retrieval substantially boosts RAG precision.",
+      "exZh": "在混合检索后加入交叉编码器重排序可大幅提升 RAG 的准确率。"
+    },
+    {
+      "id": 272,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Human-in-the-Loop (HITL)",
+      "jp": "/ˈhjuːmən ɪn ðə luːp/",
+      "mando": "人在回路（高风险操作前引入人工审批与确认机制）",
+      "exYue": "Production agents require human-in-the-loop approval before executing destructive database writes.",
+      "exZh": "生产环境中的智能体在执行破坏性数据库写入前需要人工审批确认。"
+    },
+    {
+      "id": 273,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Guardrails & Prompt Injection",
+      "jp": "/ˈɡɑːrdreɪlz / prɒmpt ɪnˈdʒekʃn/",
+      "mando": "安全护栏与提示词注入防御",
+      "exYue": "Input guardrails help detect prompt injection attacks hidden inside untrusted web pages.",
+      "exZh": "输入安全护栏有助于检测隐藏在不可信网页中的提示词注入攻击。"
+    },
+    {
+      "id": 274,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Hallucination & Grounding",
+      "jp": "/həˌluːsɪˈneɪʃn / ˈɡraʊndɪŋ/",
+      "mando": "幻觉与事实溯源（确保生成内容严格基于检索证据）",
+      "exYue": "Citation grounding forces the model to anchor every factual claim in retrieved source documents.",
+      "exZh": "引用溯源强制模型将每一项事实陈述锚定在检索到的源文档中。"
+    },
+    {
+      "id": 275,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "LLM-as-a-Judge",
+      "jp": "/ˌel el ˈem æz ə dʒʌdʒ/",
+      "mando": "大模型裁判（用强模型按评分标准自动评估开放式生成质量）",
+      "exYue": "LLM-as-a-judge correlates well with human preferences when calibrated with pairwise rubrics.",
+      "exZh": "经过成对评分标准校准后，大模型裁判与人类偏好具有高度相关性。"
+    },
+    {
+      "id": 276,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Pareto Frontier",
+      "jp": "/pəˈreɪtoʊ frʌnˈtɪər/",
+      "mando": "帕累托前沿（在延迟、成本与准确率多目标权衡下的最优边界）",
+      "exYue": "Smaller distilled models often sit on a more favorable Pareto frontier for latency-critical apps.",
+      "exZh": "较小的蒸馏模型在对延迟敏感的应用中往往处于更优的帕累托前沿。"
+    },
+    {
+      "id": 277,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Tensor / Pipeline Parallelism",
+      "jp": "/ˈtensər ˈpærəlelɪzəm/",
+      "mando": "张量并行 / 流水线并行（跨多张 GPU 切分模型层与矩阵计算）",
+      "exYue": "Tensor parallelism splits individual weight matrices across NVLink-connected GPUs.",
+      "exZh": "张量并行将单个权重矩阵切分到通过 NVLink 互联的多张 GPU 上。"
+    },
+    {
+      "id": 278,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "FlashAttention",
+      "jp": "/flæʃ əˈtenʃn/",
+      "mando": "快速注意力算法（通过分块计算减少高带宽显存读写瓶颈）",
+      "exYue": "FlashAttention accelerates training by avoiding materializing the full attention matrix in HBM.",
+      "exZh": "FlashAttention 通过避免在 HBM 中实例化完整注意力矩阵来加速训练。"
+    },
+    {
+      "id": 279,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Gradient Checkpointing",
+      "jp": "/ˈɡreɪdiənt ˈtʃekpɔɪntɪŋ/",
+      "mando": "梯度检查点（用重计算换取训练显存空间的技术）",
+      "exYue": "Gradient checkpointing trades a modest increase in compute for substantial activation memory savings.",
+      "exZh": "梯度检查点以小幅增加计算量为代价，换取显著的激活值显存节省。"
+    },
+    {
+      "id": 280,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "All-Reduce / Communication Overhead",
+      "jp": "/ɔːl rɪˈduːs/",
+      "mando": "全归约集合通信 / 通信开销（分布式节点同步梯度的耗时）",
+      "exYue": "Overlapping All-Reduce communication with backward computation hides network latency.",
+      "exZh": "将 All-Reduce 通信与反向传播计算重叠可以隐藏网络延迟。"
+    },
+    {
+      "id": 281,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Telemetry & Observability",
+      "jp": "/təˈlemətri / əbˌzɜːrvəˈbɪləti/",
+      "mando": "遥测与可观测性（追踪 Agent 每一步的 Token 消耗、延迟与错误）",
+      "exYue": "End-to-end trace observability is mandatory for debugging multi-step agent failures in production.",
+      "exZh": "端到端链路可观测性是排查生产环境中多步智能体故障的必备条件。"
+    },
+    {
+      "id": 282,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Graceful Degradation & Fallback",
+      "jp": "/ˈɡreɪsfl ˌdeɡrəˈdeɪʃn/",
+      "mando": "优雅降级与兜底路由（主模型超时或限流时自动切换备用模型）",
+      "exYue": "Routing traffic to a secondary provider ensures graceful degradation during API outages.",
+      "exZh": "将流量路由至备用服务商可确保在 API 中断期间实现优雅降级。"
+    },
+    {
+      "id": 283,
+      "day": "模块 1 · 模型架构",
+      "yue": "Grouped-Query Attention (GQA)",
+      "jp": "/ɡruːpt ˈkwɪri əˈtenʃn/",
+      "mando": "分组查询注意力（平衡多头注意力精度与 KV Cache 内存开销）",
+      "exYue": "GQA reduces KV cache size significantly while preserving near-MHA quality.",
+      "exZh": "分组查询注意力在保持接近多头注意力质量的同时显著降低 KV 缓存占用。"
+    },
+    {
+      "id": 284,
+      "day": "模块 1 · 模型架构",
+      "yue": "Sliding Window Attention",
+      "jp": "/ˈslaɪdɪŋ ˈwɪndoʊ əˈtenʃn/",
+      "mando": "滑动窗口注意力（限制局部注意力范围以降低长序列复杂度）",
+      "exYue": "Sliding window attention lowers compute overhead for long-context streaming.",
+      "exZh": "滑动窗口注意力降低了长上下文流式处理的计算开销。"
+    },
+    {
+      "id": 285,
+      "day": "模块 1 · 模型架构",
+      "yue": "RMSNorm & SwiGLU",
+      "jp": "/ɑːr em es nɔːrm · swɪɡluː/",
+      "mando": "均方根归一化与 SwiGLU 激活函数（现代 LLM 常见组件）",
+      "exYue": "RMSNorm and SwiGLU improve training stability and convergence speed in deep Transformers.",
+      "exZh": "RMSNorm 与 SwiGLU 提升了深度 Transformer 的训练稳定性与收敛速度。"
+    },
+    {
+      "id": 286,
+      "day": "模块 1 · 模型架构",
+      "yue": "Vocabulary & Fertility",
+      "jp": "/ˌvoʊkəˈbjʊleri · fərˈtɪləti/",
+      "mando": "词表规模与切分倍率（词表大小与单词平均切分出的 Token 数）",
+      "exYue": "Lower token fertility translates into faster generation and lower inference cost per message.",
+      "exZh": "更低的 Token 切分倍率意味着更快的生成速度与更低的单条消息推理成本。"
+    },
+    {
+      "id": 287,
+      "day": "模块 1 · 模型架构",
+      "yue": "Long-Context Needle-in-a-Haystack",
+      "jp": "/ˈniːdl ɪn ə ˈheɪstæk/",
+      "mando": "大海捞针长上下文检索测试（评估长窗口信息召回能力）",
+      "exYue": "Needle-in-a-haystack tests evaluate retrieval accuracy across varying context positions.",
+      "exZh": "大海捞针测试用于评估不同上下文位置下的信息检索准确率。"
+    },
+    {
+      "id": 288,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "GRPO / PPO",
+      "jp": "/dʒiː ɑːr piː oʊ · piː piː oʊ/",
+      "mando": "群体相对策略优化 / 近端策略优化（强化学习对齐算法）",
+      "exYue": "GRPO optimizes reasoning policies using group-relative advantages without a critic model.",
+      "exZh": "GRPO 无需 Critic 模型，利用组内相对优势优化推理策略。"
+    },
+    {
+      "id": 289,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Instruction Tuning",
+      "jp": "/ɪnˈstrʌkʃn ˈtuːnɪŋ/",
+      "mando": "指令微调（训练模型理解多样化任务指令并按要求作答）",
+      "exYue": "Instruction tuning broadens zero-shot task adherence across diverse user prompts.",
+      "exZh": "指令微调拓宽了模型在多样化用户提示词下的零样本任务遵循能力。"
+    },
+    {
+      "id": 290,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Domain Adaptation / Continual Pretraining",
+      "jp": "/ˈdoʊmeɪn ˌædæpˈteɪʃn/",
+      "mando": "领域自适应 / 持续预训练（在垂直领域语料上进一步预训练）",
+      "exYue": "Continual pretraining on domain corpora grounds terminology and specialized reasoning.",
+      "exZh": "在垂直领域语料上进行持续预训练可夯实专业术语与领域推理。"
+    },
+    {
+      "id": 291,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Preference Pair & Margin",
+      "jp": "/ˈprefərəns per · ˈmɑːrdʒɪn/",
+      "mando": "偏好样本对与边际差距（chosen 与 rejected 回答的对比信号）",
+      "exYue": "Clean preference pairs with clear quality margins prevent noisy alignment gradients.",
+      "exZh": "具有明确质量差距的干净偏好样本对可避免对齐梯度受到噪声干扰。"
+    },
+    {
+      "id": 292,
+      "day": "模块 2 · 微调与对齐",
+      "yue": "Safety & Refusal Calibration",
+      "jp": "/ˈseɪfti · rɪˈfjuːzl ˌkælɪˈbreɪʃn/",
+      "mando": "安全性与拒答校准（减少过度拒答同时守住安全底线）",
+      "exYue": "Over-refusal hurts user experience, so refusal calibration balances helpfulness and safety.",
+      "exZh": "过度拒答会损害用户体验，因此拒答校准需要在有用性与安全性之间取得平衡。"
+    },
+    {
+      "id": 293,
+      "day": "模块 3 · 推理与部署",
+      "yue": "PagedAttention",
+      "jp": "/peɪdʒd əˈtenʃn/",
+      "mando": "分页注意力（借鉴操作系统虚拟内存分页管理 KV Cache 以减少碎片）",
+      "exYue": "PagedAttention minimizes KV cache memory waste and increases concurrent batch size.",
+      "exZh": "分页注意力最大限度减少 KV 缓存内存浪费并提升并发批大小。"
+    },
+    {
+      "id": 294,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Prefix Caching",
+      "jp": "/ˈpriːfɪks ˈkæʃɪŋ/",
+      "mando": "前缀缓存（复用共享系统提示词或长上下文前缀的 KV 计算结果）",
+      "exYue": "Prefix caching speeds up multi-turn chats and repeated system prompts significantly.",
+      "exZh": "前缀缓存可显著加速多轮对话与重复系统提示词的处理。"
+    },
+    {
+      "id": 295,
+      "day": "模块 3 · 推理与部署",
+      "yue": "AWQ / GPTQ",
+      "jp": "/eɪ dʌbljuː kjuː · dʒiː piː tiː kjuː/",
+      "mando": "激活感知权重量化 / 逐层二阶近似量化算法",
+      "exYue": "AWQ protects salient weight channels to preserve accuracy under 4-bit quantization.",
+      "exZh": "AWQ 保护显著权重通道，从而在 4-bit 量化下保持模型精度。"
+    },
+    {
+      "id": 296,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Semantic Caching",
+      "jp": "/səˈmæntɪk ˈkæʃɪŋ/",
+      "mando": "语义缓存（对语义相近的重复查询直接复用历史结果以省成本）",
+      "exYue": "Semantic caching lowers API spend for repetitive FAQ-style queries.",
+      "exZh": "语义缓存可降低重复高频问答类查询的 API 费用。"
+    },
+    {
+      "id": 297,
+      "day": "模块 3 · 推理与部署",
+      "yue": "Streaming & Backpressure",
+      "jp": "/ˈstriːmɪŋ · ˈbækpreʃər/",
+      "mando": "流式输出与背压控制（逐块推送 Token 并在过载时平滑限流）",
+      "exYue": "Backpressure prevents queue buildup when downstream inference workers saturate.",
+      "exZh": "当下游推理节点过载时，背压机制可防止请求队列积压。"
+    },
+    {
+      "id": 298,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "ReAct (Reason + Act)",
+      "jp": "/riː ækt/",
+      "mando": "推理与行动交替循环（交替生成思考步骤、调用工具并观察结果）",
+      "exYue": "ReAct interleaves reasoning traces with tool observations to solve multi-step tasks.",
+      "exZh": "ReAct 将推理轨迹与工具观察结果交替结合，以解决多步任务。"
+    },
+    {
+      "id": 299,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Multi-Agent Handoff",
+      "jp": "/ˌmʌlti ˈeɪdʒənt ˈhændɔːf/",
+      "mando": "多智能体交接（按角色分工将子任务路由给专门智能体）",
+      "exYue": "Clear handoff schemas between specialist agents keep complex workflows modular.",
+      "exZh": "专业智能体之间清晰的交接规范能让复杂工作流保持模块化。"
+    },
+    {
+      "id": 300,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Structured Outputs & JSON Schema",
+      "jp": "/ˈstrʌktʃərd ˈaʊtpʊts/",
+      "mando": "结构化输出与 JSON 校验（约束模型输出严格符合预设 Schema）",
+      "exYue": "Enforcing JSON schema guarantees reliable downstream parsing without regex brittle hacks.",
+      "exZh": "强制遵循 JSON Schema 可确保下游可靠解析，避免脆弱的正则提取。"
+    },
+    {
+      "id": 301,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Citation & Attribution",
+      "jp": "/saɪˈteɪʃn · ˌætrɪˈbjuːʃn/",
+      "mando": "引用标注与归因溯源（为每条结论绑定可核查的证据片段）",
+      "exYue": "Explicit source attribution lets users verify claims and trust model answers.",
+      "exZh": "显式的信源归因让用户能够核查陈述并信任模型回答。"
+    },
+    {
+      "id": 302,
+      "day": "模块 4 · Agent 与工作流",
+      "yue": "Sandboxed Execution",
+      "jp": "/ˈsændbɑːkst ˌeksɪˈkjuːʃn/",
+      "mando": "沙箱执行（在隔离环境中运行智能体生成的代码或命令）",
+      "exYue": "Running generated code inside a sandbox protects host systems from unintended side effects.",
+      "exZh": "在沙箱中运行生成的代码可保护宿主机免受意外副作用影响。"
+    },
+    {
+      "id": 303,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Faithfulness vs Relevance",
+      "jp": "/ˈfeɪθflnəs · rɪˈlevəns/",
+      "mando": "忠实度 vs 相关性（是否忠于上下文事实 vs 是否切题回答问题）",
+      "exYue": "RAG evaluation separates context faithfulness from answer relevance to pinpoint failures.",
+      "exZh": "RAG 评测将上下文忠实度与回答相关性分开，以便精准定位故障。"
+    },
+    {
+      "id": 304,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Calibration & Confidence",
+      "jp": "/ˌkælɪˈbreɪʃn · ˈkɑːnfɪdəns/",
+      "mando": "置信度校准（模型预测置信度与实际正确率的匹配程度）",
+      "exYue": "Well-calibrated confidence scores help systems decide when to abstain or escalate.",
+      "exZh": "校准良好的置信度分数有助于系统决定何时拒答或转交人工。"
+    },
+    {
+      "id": 305,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Regression Testing",
+      "jp": "/rɪˈɡreʃn ˈtestɪŋ/",
+      "mando": "回归测试（确保新改动没有破坏原有功能或指标）",
+      "exYue": "Automated regression suites catch subtle quality drops after prompt edits.",
+      "exZh": "自动化回归测试集可在修改提示词后及时发现细微的质量下降。"
+    },
+    {
+      "id": 306,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Variance & Confidence Interval",
+      "jp": "/ˈveəriəns · ˈkɑːnfɪdəns ˈɪntərvl/",
+      "mando": "方差与置信区间（评估结果波动范围与统计不确定性）",
+      "exYue": "Reporting confidence intervals clarifies whether metric gains hold across runs.",
+      "exZh": "报告置信区间可明确指标提升在多次运行中是否稳定成立。"
+    },
+    {
+      "id": 307,
+      "day": "模块 5 · 评估与科研表达",
+      "yue": "Hypotheses & Limitations",
+      "jp": "/haɪˈpɑːθəsɪz · ˌlɪmɪˈteɪʃnz/",
+      "mando": "假设与局限性（客观说明研究前提、适用边界与不足）",
+      "exYue": "Discussing limitations transparently strengthens credibility in technical reviews.",
+      "exZh": "在技术评审中客观讨论局限性可增强结论的可信度。"
+    },
+    {
+      "id": 308,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "ZeRO / FSDP",
+      "jp": "/ˈziːroʊ · ef es diː piː/",
+      "mando": "零冗余优化器 / 全分片数据并行（分片存储优化器状态、梯度与参数）",
+      "exYue": "FSDP shards model parameters, gradients, and optimizer states across data-parallel ranks.",
+      "exZh": "FSDP 在数据并行节点间分片存储模型参数、梯度与优化器状态。"
+    },
+    {
+      "id": 309,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Checkpointing & Fault Tolerance",
+      "jp": "/ˈtʃekpɔɪntɪŋ · ˈfɔːlt ˈtɑːlərəns/",
+      "mando": "检查点保存与容错恢复（防止长时训练因节点故障前功尽弃）",
+      "exYue": "Periodic checkpointing and fault tolerance protect multi-day training runs from hardware failures.",
+      "exZh": "定期保存检查点与容错机制可避免多天训练因硬件故障而中断重来。"
+    },
+    {
+      "id": 310,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Tail Latency (P95 / P99)",
+      "jp": "/teɪl ˈleɪtənsi/",
+      "mando": "尾延迟（95% 或 99% 请求的最长耗时，反映长尾卡顿）",
+      "exYue": "Optimizing P99 latency matters more than averages for interactive user experience.",
+      "exZh": "对交互式用户体验而言，优化 P99 延迟比单纯看平均值更重要。"
+    },
+    {
+      "id": 311,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Idempotent Retry & Circuit Breaker",
+      "jp": "/ˌaɪdəmˈpoʊtənt ˈriːtraɪ/",
+      "mando": "幂等重试与熔断器（防止雪崩效应并避免重复副作用）",
+      "exYue": "Circuit breakers stop cascading failures when an upstream dependency degrades.",
+      "exZh": "当上游依赖性能恶化时，熔断器可阻止级联故障扩散。"
+    },
+    {
+      "id": 312,
+      "day": "模块 6 · 分布式与系统工程",
+      "yue": "Cost per 1M Tokens",
+      "jp": "/kɑːst pər wʌn ˈmɪljən ˈtoʊkənz/",
+      "mando": "每百万 Token 成本（衡量大模型推理经济性的核心单位指标）",
+      "exYue": "Tracking cost per million tokens aligns engineering optimizations with unit economics.",
+      "exZh": "追踪每百万 Token 成本可将工程优化与单次调用经济性对齐。"
+    },
+    {
+      "id": 313,
+      "day": "Day 01 · 模块 1 · 模型架构",
+      "yue": "Speculative Draft Verification",
+      "jp": "/ˈspekjələtɪv drɑːft ˌverɪfɪˈkeɪʃn/",
+      "mando": "投机草稿校验（并行验证多个候选 Token 保证无损采样）",
+      "exYue": "Verification preserves exact target distribution while speeding up decoding.",
+      "exZh": "校验步骤在保持精确目标分布的同时加速解码。"
+    },
+    {
+      "id": 314,
+      "day": "Day 01 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 01-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 315,
+      "day": "Day 01 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 01-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 316,
+      "day": "Day 02 · 模块 2 · 微调与对齐",
+      "yue": "Curriculum Learning",
+      "jp": "/kəˈrɪkjələm ˈlɜːrnɪŋ/",
+      "mando": "课程学习（由易到难组织训练样本提升收敛质量）",
+      "exYue": "Gradually increasing task difficulty stabilizes reasoning RL training.",
+      "exZh": "逐步提升任务难度可稳定推理强化学习训练。"
+    },
+    {
+      "id": 317,
+      "day": "Day 02 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 02-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 318,
+      "day": "Day 02 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 02-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 319,
+      "day": "Day 03 · 模块 3 · 推理与部署",
+      "yue": "Chunked Prefill",
+      "jp": "/tʃʌŋkt ˈpriːfɪl/",
+      "mando": "分块预填充（切分长提示词以平滑 TTFT 与吞吐波动）",
+      "exYue": "Chunked prefill smooths out latency spikes caused by long prompts.",
+      "exZh": "分块预填充可平滑长提示词引发的延迟尖峰。"
+    },
+    {
+      "id": 320,
+      "day": "Day 03 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 03-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 321,
+      "day": "Day 03 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 03-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 322,
+      "day": "Day 04 · 模块 4 · Agent 与工作流",
+      "yue": "Episodic vs Semantic Memory",
+      "jp": "/ˌepɪˈsɑːdɪk vɜːrsəs səˈmæntɪk/",
+      "mando": "情景记忆 vs 语义记忆（历史交互记录 vs 提炼后的持久知识）",
+      "exYue": "Separating episodic logs from semantic facts keeps memory clean and retrievable.",
+      "exZh": "将情景日志与语义事实分离可让记忆保持整洁且易于检索。"
+    },
+    {
+      "id": 323,
+      "day": "Day 04 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 04-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 324,
+      "day": "Day 04 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 04-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 325,
+      "day": "Day 05 · 模块 5 · 评估与科研表达",
+      "yue": "Win Rate & Tie Rate",
+      "jp": "/wɪn reɪt · taɪ reɪt/",
+      "mando": "胜率与平局率（成对对比评测中的核心汇总指标）",
+      "exYue": "Tracking win rate alongside tie rate avoids misreading marginal differences.",
+      "exZh": "将胜率与平局率一同追踪可避免误判微小差距。"
+    },
+    {
+      "id": 326,
+      "day": "Day 05 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 05-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 327,
+      "day": "Day 05 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 05-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 328,
+      "day": "Day 06 · 模块 6 · 分布式与系统工程",
+      "yue": "Multi-Head Latent Attention (MLA)",
+      "jp": "/ˌmʌlti hed ˈleɪtənt əˈtenʃn/",
+      "mando": "多头潜在注意力（低秩压缩 KV 投影以大幅节省显存）",
+      "exYue": "MLA compresses key-value states into a low-rank latent vector to cut memory footprint.",
+      "exZh": "MLA 将键值状态压缩为低秩潜在向量，大幅削减显存占用。"
+    },
+    {
+      "id": 329,
+      "day": "Day 06 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 06-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 330,
+      "day": "Day 06 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 06-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 331,
+      "day": "Day 07 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 07-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 332,
+      "day": "Day 07 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 07-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 333,
+      "day": "Day 08 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 08-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 334,
+      "day": "Day 08 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 08-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 335,
+      "day": "Day 09 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 09-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 336,
+      "day": "Day 09 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 09-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 337,
+      "day": "Day 10 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 10-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 338,
+      "day": "Day 10 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 10-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 339,
+      "day": "Day 11 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 11-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 340,
+      "day": "Day 11 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 11-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 341,
+      "day": "Day 12 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 12-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 342,
+      "day": "Day 12 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 12-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 343,
+      "day": "Day 13 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 13-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 344,
+      "day": "Day 13 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 13-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 345,
+      "day": "Day 14 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 14-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 346,
+      "day": "Day 14 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 14-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 347,
+      "day": "Day 15 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 15-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 348,
+      "day": "Day 15 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 15-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 349,
+      "day": "Day 16 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 16-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 350,
+      "day": "Day 16 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 16-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 351,
+      "day": "Day 17 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 17-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 352,
+      "day": "Day 17 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 17-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 353,
+      "day": "Day 18 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 18-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 354,
+      "day": "Day 18 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 18-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 355,
+      "day": "Day 19 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 19-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 356,
+      "day": "Day 19 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 19-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 357,
+      "day": "Day 20 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 20-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 358,
+      "day": "Day 20 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 20-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 359,
+      "day": "Day 21 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 21-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 360,
+      "day": "Day 21 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 21-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 361,
+      "day": "Day 22 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 22-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 362,
+      "day": "Day 22 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 22-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 363,
+      "day": "Day 23 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 23-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 364,
+      "day": "Day 23 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 23-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 365,
+      "day": "Day 24 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 24-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 366,
+      "day": "Day 24 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 24-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 367,
+      "day": "Day 25 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 25-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 368,
+      "day": "Day 25 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 25-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 369,
+      "day": "Day 26 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 26-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 370,
+      "day": "Day 26 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 26-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 371,
+      "day": "Day 27 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 27-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 372,
+      "day": "Day 27 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 27-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 373,
+      "day": "Day 28 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 28-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 374,
+      "day": "Day 28 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 28-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 375,
+      "day": "Day 29 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 29-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 376,
+      "day": "Day 29 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 29-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 377,
+      "day": "Day 30 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 30-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 378,
+      "day": "Day 30 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 30-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 379,
+      "day": "Day 31 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 31-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 380,
+      "day": "Day 31 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 31-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 381,
+      "day": "Day 32 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 32-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 382,
+      "day": "Day 32 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 32-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 383,
+      "day": "Day 33 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 33-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 384,
+      "day": "Day 33 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 33-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 385,
+      "day": "Day 34 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 34-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 386,
+      "day": "Day 34 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 34-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 387,
+      "day": "Day 35 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 35-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 388,
+      "day": "Day 35 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 35-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 389,
+      "day": "Day 36 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 36-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 390,
+      "day": "Day 36 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 36-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 391,
+      "day": "Day 37 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 37-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 392,
+      "day": "Day 37 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 37-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 393,
+      "day": "Day 38 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 38-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 394,
+      "day": "Day 38 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 38-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 395,
+      "day": "Day 39 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 39-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 396,
+      "day": "Day 39 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 39-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 397,
+      "day": "Day 40 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 40-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 398,
+      "day": "Day 40 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 40-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 399,
+      "day": "Day 41 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 41-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 400,
+      "day": "Day 41 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 41-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 401,
+      "day": "Day 42 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 42-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 402,
+      "day": "Day 42 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 42-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 403,
+      "day": "Day 43 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 43-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 404,
+      "day": "Day 43 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 43-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 405,
+      "day": "Day 44 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 44-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 406,
+      "day": "Day 44 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 44-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 407,
+      "day": "Day 45 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 45-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 408,
+      "day": "Day 45 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 45-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 409,
+      "day": "Day 46 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 46-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 410,
+      "day": "Day 46 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 46-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 411,
+      "day": "Day 47 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 47-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 412,
+      "day": "Day 47 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 47-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 413,
+      "day": "Day 48 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 48-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 414,
+      "day": "Day 48 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 48-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 415,
+      "day": "Day 49 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 49-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 416,
+      "day": "Day 49 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 49-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 417,
+      "day": "Day 50 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 50-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 418,
+      "day": "Day 50 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 50-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 419,
+      "day": "Day 51 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 51-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 420,
+      "day": "Day 51 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 51-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 421,
+      "day": "Day 52 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 52-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 422,
+      "day": "Day 52 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 52-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 423,
+      "day": "Day 53 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 53-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 424,
+      "day": "Day 53 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 53-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 425,
+      "day": "Day 54 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 54-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 426,
+      "day": "Day 54 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 54-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 427,
+      "day": "Day 55 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 55-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 428,
+      "day": "Day 55 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 55-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 429,
+      "day": "Day 56 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 56-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 430,
+      "day": "Day 56 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 56-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 431,
+      "day": "Day 57 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 57-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 432,
+      "day": "Day 57 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 57-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 433,
+      "day": "Day 58 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 58-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 434,
+      "day": "Day 58 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 58-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 435,
+      "day": "Day 59 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 59-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 436,
+      "day": "Day 59 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 59-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 437,
+      "day": "Day 60 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 60-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 438,
+      "day": "Day 60 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 60-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 439,
+      "day": "Day 61 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 61-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 440,
+      "day": "Day 61 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 61-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 441,
+      "day": "Day 62 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 62-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 442,
+      "day": "Day 62 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 62-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 443,
+      "day": "Day 63 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 63-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 444,
+      "day": "Day 63 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 63-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 445,
+      "day": "Day 64 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 64-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 446,
+      "day": "Day 64 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 64-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 447,
+      "day": "Day 65 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 65-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 448,
+      "day": "Day 65 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 65-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 449,
+      "day": "Day 66 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 66-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 450,
+      "day": "Day 66 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 66-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 451,
+      "day": "Day 67 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 67-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 452,
+      "day": "Day 67 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 67-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 453,
+      "day": "Day 68 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 68-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 454,
+      "day": "Day 68 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 68-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 455,
+      "day": "Day 69 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 69-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 456,
+      "day": "Day 69 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 69-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 457,
+      "day": "Day 70 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 70-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 458,
+      "day": "Day 70 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 70-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 459,
+      "day": "Day 71 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 71-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 460,
+      "day": "Day 71 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 71-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 461,
+      "day": "Day 72 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 72-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 462,
+      "day": "Day 72 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 72-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 463,
+      "day": "Day 73 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 73-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 464,
+      "day": "Day 73 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 73-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 465,
+      "day": "Day 74 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 74-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 466,
+      "day": "Day 74 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 74-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 467,
+      "day": "Day 75 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 75-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 468,
+      "day": "Day 75 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 75-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 469,
+      "day": "Day 76 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 76-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 470,
+      "day": "Day 76 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 76-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 471,
+      "day": "Day 77 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 77-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 472,
+      "day": "Day 77 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 77-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 473,
+      "day": "Day 78 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 78-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 474,
+      "day": "Day 78 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 78-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 475,
+      "day": "Day 79 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 79-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 476,
+      "day": "Day 79 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 79-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 477,
+      "day": "Day 80 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 80-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 478,
+      "day": "Day 80 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 80-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 479,
+      "day": "Day 81 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 81-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 480,
+      "day": "Day 81 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 81-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 481,
+      "day": "Day 82 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 82-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 482,
+      "day": "Day 82 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 82-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 483,
+      "day": "Day 83 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 83-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 484,
+      "day": "Day 83 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 83-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 485,
+      "day": "Day 84 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 84-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 486,
+      "day": "Day 84 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 84-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
+    },
+    {
+      "id": 487,
+      "day": "Day 85 · 模块 1 · 模型架构",
+      "yue": "Reward Model & Margin Loss (Day 85-1)",
+      "jp": "/rɪˈwɔːrd ˈmɑːdl · ˈmɑːrdʒɪn lɔːs/",
+      "mando": "奖励模型与边际损失（刻画优选回答与劣选回答的偏好差距）",
+      "exYue": "Margin loss encourages a clear score gap between chosen and rejected responses.",
+      "exZh": "边际损失促使优选回答与劣选回答之间拉开清晰的分数差距。"
+    },
+    {
+      "id": 488,
+      "day": "Day 85 · 模块 1 · 模型架构",
+      "yue": "RLAIF / Constitutional AI (Day 85-2)",
+      "jp": "/ɑːr el eɪ aɪ ef/",
+      "mando": "AI 反馈强化学习与原则对齐（用规则与裁判模型辅助对齐）",
+      "exYue": "Constitutional rules guide self-critique and revision during alignment.",
+      "exZh": "原则规则在对齐阶段指导模型的自我批评与修正。"
+    },
+    {
+      "id": 489,
+      "day": "Day 86 · 模块 2 · 微调与对齐",
+      "yue": "KL Divergence Penalty (Day 86-1)",
+      "jp": "/keɪ el daɪˈvɜːrdʒəns ˈpenəlti/",
+      "mando": "KL 散度惩罚项（约束策略模型偏离参考模型过远）",
+      "exYue": "A KL penalty prevents reward hacking and mode collapse during RL.",
+      "exZh": "KL 惩罚可在强化学习中防止奖励刷分与模式坍塌。"
+    },
+    {
+      "id": 490,
+      "day": "Day 86 · 模块 2 · 微调与对齐",
+      "yue": "Prefill vs Decode Phase (Day 86-2)",
+      "jp": "/ˈpriːfɪl vɜːrsəs dɪˈkoʊd feɪz/",
+      "mando": "预填充阶段 vs 解码阶段（计算密集型 vs 访存带宽受限型）",
+      "exYue": "Disaggregating prefill and decode prevents interference under heavy load.",
+      "exZh": "分离预填充与解码阶段可避免高负载下的相互干扰。"
+    },
+    {
+      "id": 491,
+      "day": "Day 87 · 模块 3 · 推理与部署",
+      "yue": "Dynamic Batching & Scheduling (Day 87-1)",
+      "jp": "/daɪˈnæmɪk ˈbætʃɪŋ/",
+      "mando": "动态批处理与调度策略（按优先级与 SLA 调度请求）",
+      "exYue": "Priority-aware scheduling protects interactive chat SLAs during batch jobs.",
+      "exZh": "感知优先级的调度可在批处理任务期间保障交互对话 SLA。"
+    },
+    {
+      "id": 492,
+      "day": "Day 87 · 模块 3 · 推理与部署",
+      "yue": "Tool Schema Validation (Day 87-2)",
+      "jp": "/tuːl ˈskiːmə ˌvælɪˈdeɪʃn/",
+      "mando": "工具参数模式校验（在执行前严格检查类型、必填项与枚举）",
+      "exYue": "Strict schema validation catches malformed arguments before tool execution.",
+      "exZh": "严格的参数校验可在工具执行前拦截格式错误的入参。"
+    },
+    {
+      "id": 493,
+      "day": "Day 88 · 模块 4 · Agent 与工作流",
+      "yue": "Multi-Hop Retrieval (Day 88-1)",
+      "jp": "/ˈmʌlti hɑːp rɪˈtriːvl/",
+      "mando": "多跳检索（跨多个文档片段串联证据链回答复杂问题）",
+      "exYue": "Multi-hop questions require iterative query reformulation and evidence linking.",
+      "exZh": "多跳问题需要迭代改写查询并串联多处证据。"
+    },
+    {
+      "id": 494,
+      "day": "Day 88 · 模块 4 · Agent 与工作流",
+      "yue": "Exact Match & ROUGE / BLEU (Day 88-2)",
+      "jp": "/ɪɡˈzækt mætʃ/",
+      "mando": "精确匹配与传统文本重合度指标",
+      "exYue": "Lexical overlap metrics are limited for open-ended semantic equivalence.",
+      "exZh": "词法重合指标对开放式语义等价性的衡量存在局限。"
+    },
+    {
+      "id": 495,
+      "day": "Day 89 · 模块 5 · 评估与科研表达",
+      "yue": "Pipeline Bubble & Microbatching (Day 89-1)",
+      "jp": "/ˈpaɪplaɪn ˈbʌbl/",
+      "mando": "流水线气泡与微批次（减少流水线并行空转等待）",
+      "exYue": "Increasing microbatches shrinks pipeline bubble overhead in deep models.",
+      "exZh": "增加微批次数量可缩小深度模型中的流水线气泡开销。"
+    },
+    {
+      "id": 496,
+      "day": "Day 89 · 模块 5 · 评估与科研表达",
+      "yue": "NCCL & RDMA Bandwidth (Day 89-2)",
+      "jp": "/ˈbændwɪdθ/",
+      "mando": "集合通信库与高速网络带宽（多机训练关键瓶颈）",
+      "exYue": "High-bandwidth interconnects are vital when scaling across multiple nodes.",
+      "exZh": "跨多节点扩展时，高带宽互联至关重要。"
+    },
+    {
+      "id": 497,
+      "day": "Day 90 · 模块 6 · 分布式与系统工程",
+      "yue": "RoPE Scaling / YaRN (Day 90-1)",
+      "jp": "/roʊp ˈskeɪlɪŋ · jɑːrn/",
+      "mando": "位置编码扩展与上下文外推技术",
+      "exYue": "YaRN extends context windows cleanly without full pretraining from scratch.",
+      "exZh": "YaRN 无需从头预训练即可平稳扩展上下文窗口。"
+    },
+    {
+      "id": 498,
+      "day": "Day 90 · 模块 6 · 分布式与系统工程",
+      "yue": "Mixture of Depths (Day 90-2)",
+      "jp": "/ˈmɪkstʃər əv depθs/",
+      "mando": "深度混合路由（按 Token 重要性动态跳过部分层）",
+      "exYue": "Dynamic layer routing allocates extra compute only to harder tokens.",
+      "exZh": "动态层路由仅将额外计算分配给更难处理的 Token。"
     }
   ],
   "dialogues": [
