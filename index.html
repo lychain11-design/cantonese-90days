@@ -1,990 +1,320 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>90 天粤语 + AI 专业英语全能冲刺营（2026 旗舰升级版）</title>
-<style>
-  :root {
-    --yue-primary: #d97706;
-    --yue-light: #fef3c7;
-    --yue-dark: #b45309;
-    --ai-primary: #2563eb;
-    --ai-light: #dbeafe;
-    --ai-dark: #1d4ed8;
-    --teal: #0f766e;
-    --teal-light: #ccfbf1;
-    --bg: #f8fafc;
-    --card-bg: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #475569;
-    --border: #e2e8f0;
-    --success: #16a34a;
-    --danger: #dc2626;
-    --shadow: 0 6px 24px -4px rgba(15, 23, 42, 0.08);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft YaHei", "Segoe UI", sans-serif;
-    background-color: var(--bg);
-    color: var(--text-main);
-    line-height: 1.6;
-    padding-bottom: 72px;
-  }
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f766e 100%);
-    color: #ffffff;
-    padding: 22px 0;
-    border-bottom: 4px solid var(--yue-primary);
-  }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-  .brand h1 { font-size: 1.38rem; font-weight: 800; }
-  .brand p { color: #cbd5e1; font-size: 0.84rem; margin-top: 3px; }
-  .stats-group { display: flex; flex-wrap: wrap; gap: 10px; }
-  .stats-pill {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 8px 14px;
-    border-radius: 12px;
-    font-size: 0.84rem;
-    min-width: 165px;
-  }
-  .stats-pill strong { color: #fbbf24; font-size: 1.02rem; }
-  .stats-pill.ai-pill strong { color: #93c5fd; }
-  .progress-bar-wrap { width: 100%; height: 6px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; margin-top: 5px; }
-  .progress-bar-fill { height: 100%; background: #fbbf24; width: 0%; transition: width 0.3s ease; }
-  .progress-bar-fill.ai-fill { background: #60a5fa; }
-
-  .top-track-bar { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-  .track-btn {
-    flex: 1; min-width: 220px; padding: 12px 16px; border-radius: 12px;
-    border: 2px solid var(--border); background: var(--card-bg); font-size: 0.94rem;
-    font-weight: 700; cursor: pointer; display: flex; justify-content: space-between;
-    align-items: center; color: var(--text-main); transition: all 0.15s ease;
-  }
-  .track-btn.active-yue { border-color: var(--yue-primary); background: var(--yue-light); color: var(--yue-dark); }
-  .track-btn.active-ai { border-color: var(--ai-primary); background: var(--ai-light); color: var(--ai-dark); }
-
-  .nav-tabs { display: flex; gap: 8px; margin-top: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; overflow-x: auto; }
-  .tab-btn {
-    padding: 8px 15px; border: none; background: transparent; color: var(--text-muted);
-    font-size: 0.9rem; font-weight: 600; border-radius: 8px; cursor: pointer; white-space: nowrap;
-  }
-  .tab-btn.active.yue-mode { background: var(--yue-primary); color: #fff; }
-  .tab-btn.active.ai-mode { background: var(--ai-primary); color: #fff; }
-
-  .view-section { display: none; margin-top: 16px; }
-  .view-section.active { display: block; }
-
-  .voice-banner {
-    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-    padding: 10px 14px; border-radius: 10px; font-size: 0.84rem;
-    margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-  }
-  .voice-banner.ai-banner { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
-
-  /* 筛选与搜索工具栏 */
-  .toolbar-box {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
-    padding: 12px 14px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-  }
-  .search-status-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
-  .search-input {
-    flex: 1; min-width: 210px; padding: 8px 12px; border: 1px solid var(--border);
-    border-radius: 9px; font-size: 0.88rem; outline: none; background: #f8fafc;
-  }
-  .search-input:focus { border-color: var(--teal); background: #fff; }
-  .status-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-  .status-pill-btn {
-    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
-    background: #f8fafc; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-muted);
-  }
-  .status-pill-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filter-chip {
-    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
-    background: var(--card-bg); font-size: 0.78rem; cursor: pointer; color: var(--text-muted); font-weight: 500;
-  }
-  .filter-chip.active.yue-mode { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .filter-chip.active.ai-mode { background: var(--ai-primary); color: #fff; border-color: var(--ai-primary); }
-
-  .flashcard-stage { max-width: 660px; margin: 0 auto 14px; }
-  .flashcard {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
-    box-shadow: var(--shadow); padding: 30px 24px; min-height: 325px;
-    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-    text-align: center; cursor: pointer; position: relative; transition: border-color 0.2s;
-  }
-  .flashcard:hover { border-color: #cbd5e1; }
-  .card-tag {
-    position: absolute; top: 14px; left: 16px; font-size: 0.74rem;
-    background: var(--yue-light); color: var(--yue-dark); padding: 3px 9px; border-radius: 6px; font-weight: 700;
-  }
-  .card-tag.ai-tag { background: var(--ai-light); color: var(--ai-dark); }
-  .card-status-group { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; align-items: center; }
-  .card-status { font-size: 0.74rem; padding: 3px 9px; border-radius: 6px; font-weight: 600; }
-  .status-mastered { background: #dcfce7; color: var(--success); }
-  .status-learning { background: #f1f5f9; color: var(--text-muted); }
-  .status-wrong { background: #fee2e2; color: var(--danger); }
-
-  .word-yue { font-size: 1.95rem; font-weight: 800; margin-top: 24px; line-height: 1.3; }
-  .word-jyutping { font-size: 1.02rem; color: var(--yue-dark); font-family: ui-monospace, monospace; font-weight: 600; margin-top: 6px; }
-  .word-jyutping.ai-sub { color: var(--ai-dark); font-size: 0.9rem; }
-
-  .speak-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-  .speak-btn {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: var(--teal-light); color: var(--teal); border: none;
-    padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
-  }
-  .speak-btn.ai-speak { background: var(--ai-light); color: var(--ai-dark); }
-  .speak-btn.secondary-speak { background: #f1f5f9; color: var(--text-main); }
-
-  .card-back-info { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); width: 100%; display: none; }
-  .flashcard.flipped .card-back-info { display: block; }
-  .word-mando { font-size: 1.08rem; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
-  .word-mando.ai-def { color: var(--ai-dark); }
-  .word-example {
-    font-size: 0.9rem; background: #f8fafc; border: 1px solid #e2e8f0;
-    padding: 11px 13px; border-radius: 10px; text-align: left;
-  }
-
-  .controls-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; max-width: 660px; margin: 0 auto 20px; }
-  .btn {
-    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card-bg); font-weight: 600; cursor: pointer; font-size: 0.85rem; color: var(--text-main);
-  }
-  .btn:hover { background: #f8fafc; }
-  .btn-primary-yue { background: var(--yue-primary); color: #fff; border-color: var(--yue-primary); }
-  .btn-primary-yue:hover { background: var(--yue-dark); }
-  .btn-primary-ai { background: var(--ai-primary); color: #fff; border-color: var(--ai-primary); }
-  .btn-primary-ai:hover { background: var(--ai-dark); }
-  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
-
-  .shortcut-hint { text-align: center; font-size: 0.76rem; color: #94a3b8; margin-bottom: 16px; }
-
-  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 10px; margin-top: 12px; }
-  .vocab-item {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-    padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-    transition: transform 0.1s ease;
-  }
-  .vocab-item:hover { transform: translateY(-1px); border-color: #cbd5e1; }
-  .vocab-item.mastered { border-left: 4px solid var(--success); }
-  .vocab-item.wrong-item { border-right: 4px solid var(--danger); }
-
-  .dialogue-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-  .dialogue-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
-  .dialogue-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-  .msg-row { padding: 12px; border-radius: 10px; margin-bottom: 10px; background: #f8fafc; border: 1px solid #e2e8f0; transition: all 0.2s; }
-  .msg-row.playing-row { border-color: var(--teal); background: #f0fdfa; }
-  .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-  .speaker-badge { font-size: 0.78rem; font-weight: 700; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 6px; }
-  .msg-yue { font-size: 1.04rem; font-weight: 700; margin-bottom: 3px; }
-  .msg-jp { font-size: 0.83rem; color: var(--yue-dark); font-family: ui-monospace, monospace; margin-bottom: 3px; }
-  .msg-zh { font-size: 0.86rem; color: var(--text-muted); }
-
-  .quiz-card {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-    padding: 24px 20px; max-width: 620px; margin: 0 auto; text-align: center; box-shadow: var(--shadow);
-  }
-  .quiz-mode-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
-  .option-btn {
-    padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px;
-    background: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: left; color: var(--text-main);
-  }
-  .option-btn.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
-  .option-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
-
-  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-  .plan-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
-  .plan-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
-  .plan-card ul { padding-left: 18px; font-size: 0.88rem; color: var(--text-muted); }
-  .plan-card li { margin-bottom: 6px; }
-  .backup-box { margin-top: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-  textarea.backup-area {
-    width: 100%; min-height: 82px; margin-top: 10px; padding: 10px;
-    border-radius: 8px; border: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 0.78rem;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90天粵語 & AI專業英語實戰平台 v2.0</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0d9488;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.25rem; font-weight: 700; }
+    .badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    select, input[type="search"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .progress-bar-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .progress-track { flex: 1; min-width: 200px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .main-phrase { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+    .phonetic { color: var(--primary); font-size: 0.9rem; font-family: monospace; margin-top: 4px; }
+    .translation { color: #334155; margin-top: 6px; font-size: 0.96rem; }
+    .tip-box {
+      margin-top: 10px;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #475569;
+    }
+    .btn-speak {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-speak:hover { background: #dbeafe; }
+    .dialogue-box { border-left: 4px solid var(--accent); }
+    .dialogue-line { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .dialogue-line:last-child { border-bottom: none; }
+    .speaker { font-weight: 700; color: var(--accent); margin-right: 6px; }
+    .footer-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 10px; }
+    .btn-nav {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-complete {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-complete.done { background: #16a34a; }
+    @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-<header>
-  <div class="container">
-    <div class="header-top">
-      <div class="brand">
-        <h1>🚀 90 天双修实战营 · 粤语 + AI 专业英语（2026 旗舰版）</h1>
-        <p id="dataSourceLabel">正在从同目录加载 yue-90d.json 与 ai-90d.json ...</p>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <h1>粵語 & AI 專業英語 90 天實戰</h1>
+        <span class="badge">v2.0 獨立數據架構</span>
       </div>
-      <div class="stats-group">
-        <div class="stats-pill">
-          <div>粤语已掌握：<strong id="yueMasteredCount">0</strong> / <span id="yueTotalCount">0</span></div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="yueProgressBar"></div></div>
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-yue" onclick="switchTrack('yue')">🇭🇰 粵語 90 天</button>
+          <button class="tab-btn" id="tab-ai" onclick="switchTrack('ai')">🤖 AI 英語 90 天</button>
         </div>
-        <div class="stats-pill ai-pill">
-          <div>AI 英语已掌握：<strong id="aiMasteredCount">0</strong> / <span id="aiTotalCount">0</span></div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill ai-fill" id="aiProgressBar"></div></div>
+        <div style="display:flex; gap:8px;">
+          <select id="day-select" onchange="selectDay(this.value)"></select>
+          <input type="search" id="search-input" placeholder="搜尋關鍵字..." oninput="renderDay()" />
         </div>
       </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="container">
-  <div class="top-track-bar">
-    <button class="track-btn active-yue" id="trackYueBtn" onclick="switchTrack('yue')">
-      <span>🇭🇰 粤语 90 天冲刺（yue-90d.json）</span>
-      <span id="trackYueCountBadge">0 词</span>
-    </button>
-    <button class="track-btn" id="trackAiBtn" onclick="switchTrack('ai')">
-      <span>🤖 AI 专业英语 90 天冲刺（ai-90d.json）</span>
-      <span id="trackAiCountBadge">0 词</span>
-    </button>
-  </div>
-
-  <div class="nav-tabs">
-    <button class="tab-btn active yue-mode" id="tabFlashBtn" onclick="switchTab('flashcards', this)">🗂️ 闪卡与词库</button>
-    <button class="tab-btn yue-mode" id="tabDialBtn" onclick="switchTab('dialogues', this)">💬 情景对话连播</button>
-    <button class="tab-btn yue-mode" id="tabQuizBtn" onclick="switchTab('quiz', this)">🎯 随堂与错题测验</button>
-    <button class="tab-btn yue-mode" id="tabPlanBtn" onclick="switchTab('plan90', this)">📅 90 天路线与进度备份</button>
-  </div>
-
-  <div class="voice-banner" id="voiceBanner">
-    <span id="voiceStatus">🔊 正在检测设备语音引擎...</span>
-    <div style="display:flex; gap:6px; align-items:center;">
-      <label style="font-size:0.78rem;">语速：
-        <select id="speechRateSelect" style="padding:3px 6px; border-radius:6px; border:1px solid #cbd5e1;">
-          <option value="0.78">0.8x 慢速跟读</option>
-          <option value="0.94" selected>1.0x 标准自然</option>
-          <option value="1.15">1.15x 进阶流利</option>
-        </select>
-      </label>
-      <button class="btn" style="padding:4px 10px; font-size:0.78rem;" onclick="testCurrentVoice()">试听当前语种</button>
-    </div>
-  </div>
-
-  <!-- 1. 闪卡与词库 -->
-  <section id="flashcards" class="view-section active">
-    <div class="toolbar-box">
-      <div class="search-status-row">
-        <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜索词汇、拼音/音标、中文释义或例句..." oninput="onSearchInput(this.value)">
-        <div class="status-pills">
-          <button class="status-pill-btn active" id="stAllBtn" onclick="setStatusFilter('ALL')">全部</button>
-          <button class="status-pill-btn" id="stUnmasteredBtn" onclick="setStatusFilter('UNMASTERED')">未掌握</button>
-          <button class="status-pill-btn" id="stMasteredBtn" onclick="setStatusFilter('MASTERED')">已掌握</button>
-          <button class="status-pill-btn" id="stWrongBtn" onclick="setStatusFilter('WRONG')">📕 错题本 (<span id="wrongCountBadge">0</span>)</button>
-        </div>
+  <main class="container">
+    <div class="progress-bar-wrap">
+      <div>
+        <strong id="phase-label">載入中...</strong>
+        <div id="topic-label" style="font-size:0.88rem; color:var(--muted);"></div>
       </div>
-      <div class="filter-bar" id="dayFilters"></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div id="progress-text" style="font-size:0.88rem; font-weight:600;">0 / 90 天</div>
     </div>
 
-    <div class="flashcard-stage">
-      <div class="flashcard" id="flashcard" onclick="toggleFlip()">
-        <span class="card-tag" id="cardDayTag">阶段</span>
-        <div class="card-status-group">
-          <span class="card-status status-wrong" id="cardWrongTag" style="display:none;">错题</span>
-          <span class="card-status status-learning" id="cardStatusTag">学习中</span>
-        </div>
-        <div class="word-yue" id="cardYue">加载中...</div>
-        <div class="word-jyutping" id="cardJp"></div>
-        <div class="speak-row">
-          <button class="speak-btn" id="cardSpeakBtn" onclick="event.stopPropagation(); speakCurrentWord()">🔊 读词条 (R)</button>
-          <button class="speak-btn secondary-speak" onclick="event.stopPropagation(); speakCurrentExample()">🗣️ 读例句 (E)</button>
-        </div>
-        <div style="font-size:0.78rem; color:#94a3b8; margin-top:10px;">点击卡片或按空格键查看释义与实战例句</div>
-        <div class="card-back-info">
-          <div class="word-mando" id="cardMando"></div>
-          <div class="word-example">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <div id="cardExYue" style="font-weight:700;"></div>
-              <button class="btn" style="padding:2px 8px; font-size:0.74rem; flex-shrink:0;" onclick="event.stopPropagation(); speakCurrentExample()">🔊 朗读</button>
+    <div id="content-area"></div>
+
+    <div class="footer-actions">
+      <button class="btn-nav" onclick="changeDay(-1)">← 上一天</button>
+      <button class="btn-complete" id="btn-complete" onclick="toggleComplete()">✓ 標記今日已完成</button>
+      <button class="btn-nav" onclick="changeDay(1)">下一天 →</button>
+    </div>
+  </main>
+
+  <script>
+    const VERSION = "20261208-v2";
+    let currentTrack = "yue";
+    let currentDay = 1;
+    let datasets = { yue: null, ai: null };
+    let completed = JSON.parse(localStorage.getItem("completed_days_v2") || '{"yue":[],"ai":[]}');
+
+    async function loadTrackData(track) {
+      if (datasets[track]) return datasets[track];
+      const file = track === "yue" ? `yue-90d.json?v=${VERSION}` : `ai-90d.json?v=${VERSION}`;
+      const res = await fetch(file);
+      if (!res.ok) throw new Error("無法載入數據檔案: " + file);
+      datasets[track] = await res.json();
+      return datasets[track];
+    }
+
+    function speakText(text, lang) {
+      if (!("speechSynthesis" in window)) return alert("瀏覽器不支援語音朗讀");
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = lang === "en-US" ? 0.92 : 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function switchTrack(track) {
+      currentTrack = track;
+      document.getElementById("tab-yue").classList.toggle("active", track === "yue");
+      document.getElementById("tab-ai").classList.toggle("active", track === "ai");
+      await initDaySelector();
+      renderDay();
+    }
+
+    async function initDaySelector() {
+      const data = await loadTrackData(currentTrack);
+      const sel = document.getElementById("day-select");
+      sel.innerHTML = data.days.map(d => {
+        const isDone = completed[currentTrack].includes(d.day) ? " ✓" : "";
+        return `<option value="${d.day}">${d.dayLabel}${isDone}</option>`;
+      }).join("");
+      sel.value = currentDay;
+    }
+
+    function selectDay(val) {
+      currentDay = parseInt(val, 10);
+      renderDay();
+    }
+
+    function changeDay(delta) {
+      const next = currentDay + delta;
+      if (next >= 1 && next <= 90) {
+        currentDay = next;
+        document.getElementById("day-select").value = currentDay;
+        renderDay();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleComplete() {
+      const list = completed[currentTrack];
+      const idx = list.indexOf(currentDay);
+      if (idx === -1) list.push(currentDay);
+      else list.splice(idx, 1);
+      localStorage.setItem("completed_days_v2", JSON.stringify(completed));
+      initDaySelector();
+      renderDay();
+    }
+
+    async function renderDay() {
+      const container = document.getElementById("content-area");
+      try {
+        const data = await loadTrackData(currentTrack);
+        const dayObj = data.days.find(d => d.day === currentDay);
+        const kw = document.getElementById("search-input").value.trim().toLowerCase();
+
+        document.getElementById("phase-label").textContent = dayObj.phase;
+        document.getElementById("topic-label").textContent = dayObj.topic;
+
+        const doneCount = completed[currentTrack].length;
+        document.getElementById("progress-fill").style.width = `${Math.round((doneCount / 90) * 100)}%`;
+        document.getElementById("progress-text").textContent = `${doneCount} / 90 天`;
+
+        const btnDone = document.getElementById("btn-complete");
+        const isDone = completed[currentTrack].includes(currentDay);
+        btnDone.textContent = isDone ? "★ 今日已完成" : "✓ 標記今日已完成";
+        btnDone.classList.toggle("done", isDone);
+
+        const filtered = dayObj.sentences.filter(s =>
+          !kw || JSON.stringify(s).toLowerCase().includes(kw)
+        );
+
+        let html = filtered.map(s => {
+          const mainText = currentTrack === "yue" ? s.yue : s.en;
+          const phonetic = currentTrack === "yue" ? s.jyutping : s.ipa;
+          const tip = currentTrack === "yue" ? s.tip : s.pronunciationNote;
+          const lang = currentTrack === "yue" ? "zh-HK" : "en-US";
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="main-phrase">${mainText}</div>
+                  <div class="phonetic">${phonetic}</div>
+                </div>
+                <button class="btn-speak" onclick="speakText(\`${mainText.replace(/`/g, "")}\`, '${lang}')">🔊 朗讀</button>
+              </div>
+              <div class="translation">${s.zh}</div>
+              <div class="tip-box">💡 ${tip}</div>
             </div>
-            <div id="cardExZh" style="color:var(--text-muted); font-size:0.84rem; margin-top:4px;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+          `;
+        }).join("");
 
-    <div class="controls-row">
-      <button class="btn" onclick="prevCard()">⬅️ 上一个</button>
-      <button class="btn" onclick="shuffleCards()">🔀 随机乱序</button>
-      <button class="btn btn-primary-yue" id="flipBtn" onclick="toggleFlip()">🔄 翻转释义</button>
-      <button class="btn btn-success" id="masterBtn" onclick="toggleMastered()">✅ 标记已掌握</button>
-      <button class="btn" onclick="nextCard()">下一个 ➡️</button>
-    </div>
-    <div class="shortcut-hint">⌨️ 快捷键支持：←/→ 切换词条 · Space 翻转卡片 · R 读词条 · E 读例句 · M 标记已掌握</div>
+        if (dayObj.dialogue && dayObj.dialogue.length) {
+          const lang = currentTrack === "yue" ? "zh-HK" : "en-US";
+          html += `
+            <div class="card dialogue-box">
+              <h3 style="margin-bottom:10px; font-size:1.05rem;">💬 實戰場景對話</h3>
+              ${dayObj.dialogue.map(line => {
+                const text = currentTrack === "yue" ? line.yue : line.en;
+                return `
+                  <div class="dialogue-line">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                      <div><span class="speaker">${line.speaker}:</span><strong>${text}</strong></div>
+                      <button class="btn-speak" onclick="speakText(\`${text.replace(/`/g, "")}\`, '${lang}')">🔊</button>
+                    </div>
+                    ${line.jyutping ? `<div class="phonetic">${line.jyutping}</div>` : ""}
+                    <div class="translation">${line.zh}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
-      <h3 style="font-size:1rem;">筛选结果速览（点击发音并定位闪卡）</h3>
-      <span style="font-size:0.82rem; color:var(--text-muted);" id="listCountLabel"></span>
-    </div>
-    <div class="vocab-grid" id="vocabGrid"></div>
-  </section>
-
-  <!-- 2. 情景对话 -->
-  <section id="dialogues" class="view-section">
-    <div class="dialogue-tabs" id="dialogueTabs"></div>
-    <div class="dialogue-box" id="dialogueContainer"></div>
-  </section>
-
-  <!-- 3. 随堂与错题测验 -->
-  <section id="quiz" class="view-section">
-    <div class="quiz-card">
-      <div class="quiz-mode-bar">
-        <button class="status-pill-btn active" id="quizAllPoolBtn" onclick="setQuizPool('ALL')">全库随机抽测</button>
-        <button class="status-pill-btn" id="quizUnmasteredPoolBtn" onclick="setQuizPool('UNMASTERED')">专攻未掌握词汇</button>
-        <button class="status-pill-btn" id="quizWrongPoolBtn" onclick="setQuizPool('WRONG')">📕 错题本重测</button>
-      </div>
-      <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
-        <span id="quizProgress">第 1 题</span>
-        <span>得分：<strong id="quizScore" style="color:var(--yue-dark);">0</strong></span>
-      </div>
-      <div style="font-size:1.68rem; font-weight:800;" id="quizWord"></div>
-      <div style="font-family:monospace; color:var(--yue-dark); margin:4px 0 8px;" id="quizJp"></div>
-      <button class="speak-btn" id="quizSpeakBtn" onclick="speakQuizWord()">🔊 听发音辨词</button>
-      <div class="options-grid" id="quizOptions"></div>
-      <div id="quizFeedback" style="margin-top:14px; font-weight:600; min-height:24px;"></div>
-      <button class="btn btn-primary-yue" id="nextQuizBtn" style="margin-top:12px; display:none;" onclick="generateQuiz()">下一题 ➡️</button>
-    </div>
-  </section>
-
-  <!-- 4. 90 天路线与进度备份 -->
-  <section id="plan90" class="view-section">
-    <div class="plan-grid">
-      <div class="plan-card">
-        <h3>🇭🇰 粤语 90 天冲刺路线</h3>
-        <ul id="yuePhasesList"></ul>
-      </div>
-      <div class="plan-card">
-        <h3>🤖 AI 专业英语 90 天冲刺路线</h3>
-        <ul id="aiPhasesList"></ul>
-      </div>
-    </div>
-
-    <div class="backup-box">
-      <h3 style="font-size:1rem;">💾 学习进度导出 / 导入（兼容旧版存档并支持错题本同步）</h3>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">点击“导出进度”复制 JSON 字符串发到手机粘贴“导入进度”，即可同步掌握状态与错题记录。</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-        <button class="btn" onclick="exportProgress()">📤 导出进度</button>
-        <button class="btn" onclick="importProgress()">📥 导入进度</button>
-        <button class="btn" onclick="resetProgress()">🗑️ 重置进度</button>
-      </div>
-      <textarea class="backup-area" id="backupArea" placeholder="导出的数据会显示在这里；粘贴之前导出的 JSON 后点击“导入进度”即可恢复..."></textarea>
-    </div>
-  </section>
-</div>
-
-<script>
-let YUE_DATA = { meta: { phases: [] }, vocab: [], dialogues: [] };
-let AI_DATA = { meta: { phases: [] }, vocab: [], dialogues: [] };
-
-const rawSaved = JSON.parse(localStorage.getItem('bilingual_90d_modular_state') || 'null') || {};
-let state = {
-  yueMastered: Array.isArray(rawSaved.yueMastered) ? rawSaved.yueMastered : [],
-  aiMastered: Array.isArray(rawSaved.aiMastered) ? rawSaved.aiMastered : [],
-  yueWrong: Array.isArray(rawSaved.yueWrong) ? rawSaved.yueWrong : [],
-  aiWrong: Array.isArray(rawSaved.aiWrong) ? rawSaved.aiWrong : []
-};
-
-let currentTrack = 'yue';
-let yueFilter = 'ALL';
-let aiFilter = 'ALL';
-let statusFilter = 'ALL'; // ALL | UNMASTERED | MASTERED | WRONG
-let searchQuery = '';
-let shuffledOrder = null;
-let cardIdx = 0;
-let currentDialogueIdx = 0;
-let autoPlayTimer = null;
-let isDialoguePlaying = false;
-let hkVoice = null;
-let enVoice = null;
-
-function saveState() {
-  localStorage.setItem('bilingual_90d_modular_state', JSON.stringify(state));
-  updateStats();
-}
-
-function initVoices() {
-  if (!('speechSynthesis' in window)) return;
-  const load = () => {
-    const voices = speechSynthesis.getVoices();
-    hkVoice =
-      voices.find(v => /zh-HK/i.test(v.lang) && /Natural|Neural|Online|Google|Sinji|HiuGaai|HiuMaan/i.test(v.name)) ||
-      voices.find(v => v.lang.toLowerCase().includes('zh-hk')) ||
-      voices.find(v => v.lang.toLowerCase().includes('yue')) ||
-      null;
-
-    const preferredEn = [
-      'Aria Online (Natural)', 'Jenny Online (Natural)', 'Guy Online (Natural)',
-      'Andrew Online (Natural)', 'Emma Online (Natural)', 'Google US English',
-      'Google UK English Female', 'Google UK English Male', 'Ava (Enhanced)',
-      'Samantha (Enhanced)', 'Daniel (Enhanced)', 'Samantha', 'Daniel'
-    ];
-    enVoice = null;
-    for (const name of preferredEn) {
-      const hit = voices.find(v => v.name.includes(name));
-      if (hit) { enVoice = hit; break; }
+        container.innerHTML = html || `<div class="card">沒有符合搜尋條件的內容。</div>`;
+      } catch (err) {
+        container.innerHTML = `<div class="card" style="color:#dc2626;">載入失敗：${err.message}（請透過本機伺服器或 GitHub Pages 開啟）</div>`;
+      }
     }
-    if (!enVoice) {
-      enVoice =
-        voices.find(v => /^en-(US|GB)/i.test(v.lang) && /Natural|Neural|Online|Google|Enhanced/i.test(v.name)) ||
-        voices.find(v => /^en-US/i.test(v.lang)) ||
-        voices.find(v => /^en/i.test(v.lang)) ||
-        null;
-    }
-    updateVoiceBanner();
-  };
-  load();
-  if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = load;
-}
 
-function updateVoiceBanner() {
-  const banner = document.getElementById('voiceBanner');
-  const status = document.getElementById('voiceStatus');
-  if (currentTrack === 'yue') {
-    banner.classList.remove('ai-banner');
-    status.innerHTML = hkVoice
-      ? `🔊 粤语发音已就绪：<strong>${hkVoice.name}</strong>`
-      : `⚠️ 未检测到系统 zh-HK 粤语语音包（可在系统语言设置中添加“繁体中文(香港)”获得最佳朗读效果）`;
-  } else {
-    banner.classList.add('ai-banner');
-    status.innerHTML = enVoice
-      ? `🔊 英文真人级语音已就绪：<strong>${enVoice.name}</strong>`
-      : `🔊 使用浏览器默认英文语音合成朗读`;
-  }
-}
-
-function speak(text, langMode = currentTrack, onEndCallback = null) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-
-  const clean = String(text)
-    .replace(/\(.*?\)/g, ' ')
-    .replace(/——/g, '，')
-    .replace(/\//g, '，')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const rateVal = parseFloat(document.getElementById('speechRateSelect')?.value || '0.94');
-  const u = new SpeechSynthesisUtterance(clean);
-  if (langMode === 'yue') {
-    u.lang = hkVoice ? hkVoice.lang : 'zh-HK';
-    if (hkVoice) u.voice = hkVoice;
-    u.rate = rateVal;
-  } else {
-    u.lang = enVoice ? enVoice.lang : 'en-US';
-    if (enVoice) u.voice = enVoice;
-    u.rate = rateVal;
-    u.pitch = 1.02;
-  }
-  if (onEndCallback) u.onend = onEndCallback;
-  speechSynthesis.speak(u);
-}
-
-function testCurrentVoice() {
-  if (currentTrack === 'yue') speak('唔该，一杯热茶走，要浓茶底！', 'yue');
-  else speak('Reinforcement learning with verifiable rewards scales reasoning capabilities automatically.', 'ai');
-}
-
-function getActiveVocab() {
-  const source = currentTrack === 'yue' ? YUE_DATA.vocab : AI_DATA.vocab;
-  const dayFilter = currentTrack === 'yue' ? yueFilter : aiFilter;
-  const masteredArr = currentTrack === 'yue' ? state.yueMastered : state.aiMastered;
-  const wrongArr = currentTrack === 'yue' ? state.yueWrong : state.aiWrong;
-  const q = searchQuery.trim().toLowerCase();
-
-  let list = source.filter(item => {
-    if (dayFilter !== 'ALL' && item.day !== dayFilter) return false;
-    if (statusFilter === 'MASTERED' && !masteredArr.includes(item.id)) return false;
-    if (statusFilter === 'UNMASTERED' && masteredArr.includes(item.id)) return false;
-    if (statusFilter === 'WRONG' && !wrongArr.includes(item.id)) return false;
-    if (q) {
-      const hay = `${item.yue} ${item.jp} ${item.mando} ${item.exYue} ${item.exZh}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  if (shuffledOrder && shuffledOrder.length === list.length) {
-    const mapById = new Map(list.map(x => [x.id, x]));
-    const reordered = shuffledOrder.map(id => mapById.get(id)).filter(Boolean);
-    if (reordered.length === list.length) return reordered;
-  }
-  return list;
-}
-
-function updateStats() {
-  const yTotal = YUE_DATA.vocab.length;
-  const aTotal = AI_DATA.vocab.length;
-  const yValidMastered = state.yueMastered.filter(id => YUE_DATA.vocab.some(v => v.id === id)).length;
-  const aValidMastered = state.aiMastered.filter(id => AI_DATA.vocab.some(v => v.id === id)).length;
-
-  document.getElementById('yueMasteredCount').textContent = yValidMastered;
-  document.getElementById('yueTotalCount').textContent = yTotal;
-  document.getElementById('yueProgressBar').style.width = yTotal ? `${Math.round((yValidMastered / yTotal) * 100)}%` : '0%';
-
-  document.getElementById('aiMasteredCount').textContent = aValidMastered;
-  document.getElementById('aiTotalCount').textContent = aTotal;
-  document.getElementById('aiProgressBar').style.width = aTotal ? `${Math.round((aValidMastered / aTotal) * 100)}%` : '0%';
-
-  document.getElementById('trackYueCountBadge').textContent = `${yTotal} 词`;
-  document.getElementById('trackAiCountBadge').textContent = `${aTotal} 词`;
-
-  const wrongArr = currentTrack === 'yue' ? state.yueWrong : state.aiWrong;
-  document.getElementById('wrongCountBadge').textContent = wrongArr.length;
-}
-
-function renderPhases() {
-  const yPhases = (YUE_DATA.meta && YUE_DATA.meta.phases) || [];
-  const aPhases = (AI_DATA.meta && AI_DATA.meta.phases) || [];
-  document.getElementById('yuePhasesList').innerHTML = yPhases.map(p => `<li>${p}</li>`).join('');
-  document.getElementById('aiPhasesList').innerHTML = aPhases.map(p => `<li>${p}</li>`).join('');
-}
-
-function switchTrack(track) {
-  stopDialogueAutoPlay();
-  currentTrack = track;
-  cardIdx = 0;
-  currentDialogueIdx = 0;
-  shuffledOrder = null;
-
-  document.getElementById('trackYueBtn').className = track === 'yue' ? 'track-btn active-yue' : 'track-btn';
-  document.getElementById('trackAiBtn').className = track === 'ai' ? 'track-btn active-ai' : 'track-btn';
-
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.remove('yue-mode', 'ai-mode');
-    btn.classList.add(track === 'yue' ? 'yue-mode' : 'ai-mode');
-  });
-
-  document.getElementById('cardDayTag').className = track === 'ai' ? 'card-tag ai-tag' : 'card-tag';
-  document.getElementById('cardJp').className = track === 'ai' ? 'word-jyutping ai-sub' : 'word-jyutping';
-  document.getElementById('cardSpeakBtn').className = track === 'ai' ? 'speak-btn ai-speak' : 'speak-btn';
-  document.getElementById('quizSpeakBtn').className = track === 'ai' ? 'speak-btn ai-speak' : 'speak-btn';
-  document.getElementById('cardMando').className = track === 'ai' ? 'word-mando ai-def' : 'word-mando';
-  document.getElementById('flipBtn').className = track === 'ai' ? 'btn btn-primary-ai' : 'btn btn-primary-yue';
-  document.getElementById('nextQuizBtn').className = track === 'ai' ? 'btn btn-primary-ai' : 'btn btn-primary-yue';
-
-  updateStats();
-  updateVoiceBanner();
-  renderFilters();
-  renderCard();
-  renderGrid();
-  renderDialogueTabs();
-  renderDialogue(0);
-  generateQuiz();
-}
-
-function switchTab(tabId, btn) {
-  stopDialogueAutoPlay();
-  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(tabId).classList.add('active');
-  btn.classList.add('active');
-}
-
-function onSearchInput(val) {
-  searchQuery = val;
-  shuffledOrder = null;
-  cardIdx = 0;
-  renderCard();
-  renderGrid();
-}
-
-function setStatusFilter(st) {
-  statusFilter = st;
-  shuffledOrder = null;
-  cardIdx = 0;
-  ['stAllBtn', 'stUnmasteredBtn', 'stMasteredBtn', 'stWrongBtn'].forEach(id => {
-    document.getElementById(id).classList.remove('active');
-  });
-  const map = { ALL: 'stAllBtn', UNMASTERED: 'stUnmasteredBtn', MASTERED: 'stMasteredBtn', WRONG: 'stWrongBtn' };
-  document.getElementById(map[st]).classList.add('active');
-  renderCard();
-  renderGrid();
-}
-
-function renderFilters() {
-  const source = currentTrack === 'yue' ? YUE_DATA.vocab : AI_DATA.vocab;
-  const activeFilter = currentTrack === 'yue' ? yueFilter : aiFilter;
-  const groups = ['ALL', ...new Set(source.map(x => x.day))];
-  const bar = document.getElementById('dayFilters');
-  bar.innerHTML = groups.map(g => {
-    const isAct = g === activeFilter;
-    const modeClass = currentTrack === 'yue' ? 'yue-mode' : 'ai-mode';
-    const count = g === 'ALL' ? source.length : source.filter(x => x.day === g).length;
-    const label = g === 'ALL' ? `全部 (${count})` : `${g} (${count})`;
-    return `<button class="filter-chip ${isAct ? 'active ' + modeClass : ''}" onclick="setFilter('${g.replace(/'/g, "\'")}')">${label}</button>`;
-  }).join('');
-}
-
-function setFilter(g) {
-  if (currentTrack === 'yue') yueFilter = g;
-  else aiFilter = g;
-  shuffledOrder = null;
-  cardIdx = 0;
-  renderFilters();
-  renderCard();
-  renderGrid();
-}
-
-function shuffleCards() {
-  const list = getActiveVocab();
-  if (list.length < 2) return;
-  const ids = list.map(x => x.id).sort(() => Math.random() - 0.5);
-  shuffledOrder = ids;
-  cardIdx = 0;
-  renderCard();
-  renderGrid();
-}
-
-function renderCard() {
-  const list = getActiveVocab();
-  const fc = document.getElementById('flashcard');
-  fc.classList.remove('flipped');
-
-  if (!list.length) {
-    document.getElementById('cardDayTag').textContent = '无匹配结果';
-    document.getElementById('cardYue').textContent = '当前筛选条件下暂无词汇';
-    document.getElementById('cardJp').textContent = '尝试清空搜索框或切换其他阶段/状态筛选';
-    document.getElementById('cardMando').textContent = '';
-    document.getElementById('cardExYue').textContent = '';
-    document.getElementById('cardExZh').textContent = '';
-    document.getElementById('cardWrongTag').style.display = 'none';
-    return;
-  }
-
-  const item = list[cardIdx % list.length];
-  document.getElementById('cardDayTag').textContent = `${item.day} (${(cardIdx % list.length) + 1}/${list.length})`;
-  document.getElementById('cardYue').textContent = item.yue;
-  document.getElementById('cardJp').textContent = item.jp;
-  document.getElementById('cardMando').textContent = item.mando;
-  document.getElementById('cardExYue').textContent = item.exYue;
-  document.getElementById('cardExZh').textContent = item.exZh;
-
-  const masteredArr = currentTrack === 'yue' ? state.yueMastered : state.aiMastered;
-  const wrongArr = currentTrack === 'yue' ? state.yueWrong : state.aiWrong;
-  const isMastered = masteredArr.includes(item.id);
-  const isWrong = wrongArr.includes(item.id);
-
-  document.getElementById('cardWrongTag').style.display = isWrong ? 'inline-block' : 'none';
-
-  const statusTag = document.getElementById('cardStatusTag');
-  const masterBtn = document.getElementById('masterBtn');
-  if (isMastered) {
-    statusTag.textContent = '已掌握';
-    statusTag.className = 'card-status status-mastered';
-    masterBtn.textContent = '↩️ 取消掌握';
-  } else {
-    statusTag.textContent = '学习中';
-    statusTag.className = 'card-status status-learning';
-    masterBtn.textContent = '✅ 标记已掌握';
-  }
-}
-
-function toggleFlip() { document.getElementById('flashcard').classList.toggle('flipped'); }
-function speakCurrentWord() {
-  const list = getActiveVocab();
-  if (list.length) speak(list[cardIdx % list.length].yue, currentTrack);
-}
-function speakCurrentExample() {
-  const list = getActiveVocab();
-  if (list.length) speak(list[cardIdx % list.length].exYue, currentTrack);
-}
-function nextCard() {
-  const list = getActiveVocab();
-  if (list.length) { cardIdx = (cardIdx + 1) % list.length; renderCard(); }
-}
-function prevCard() {
-  const list = getActiveVocab();
-  if (list.length) { cardIdx = (cardIdx - 1 + list.length) % list.length; renderCard(); }
-}
-function toggleMastered() {
-  const list = getActiveVocab();
-  if (!list.length) return;
-  const item = list[cardIdx % list.length];
-  if (currentTrack === 'yue') {
-    if (state.yueMastered.includes(item.id)) state.yueMastered = state.yueMastered.filter(i => i !== item.id);
-    else {
-      state.yueMastered.push(item.id);
-      state.yueWrong = state.yueWrong.filter(i => i !== item.id);
-    }
-  } else {
-    if (state.aiMastered.includes(item.id)) state.aiMastered = state.aiMastered.filter(i => i !== item.id);
-    else {
-      state.aiMastered.push(item.id);
-      state.aiWrong = state.aiWrong.filter(i => i !== item.id);
-    }
-  }
-  saveState();
-  renderCard();
-  renderGrid();
-}
-
-function renderGrid() {
-  const list = getActiveVocab();
-  const masteredArr = currentTrack === 'yue' ? state.yueMastered : state.aiMastered;
-  const wrongArr = currentTrack === 'yue' ? state.yueWrong : state.aiWrong;
-  document.getElementById('listCountLabel').textContent = `共 ${list.length} 词`;
-  document.getElementById('vocabGrid').innerHTML = list.map((item, idx) => `
-    <div class="vocab-item ${masteredArr.includes(item.id) ? 'mastered' : ''} ${wrongArr.includes(item.id) ? 'wrong-item' : ''}" onclick="cardIdx=${idx}; renderCard(); window.scrollTo({top: 180, behavior: 'smooth'}); speak('${item.yue.replace(/'/g, "\'")}', '${currentTrack}')">
-      <div style="padding-right:8px;">
-        <div style="font-weight:700; font-size:0.95rem;">${item.yue}</div>
-        <div style="font-size:0.77rem; color:${currentTrack === 'yue' ? 'var(--yue-dark)' : 'var(--ai-dark)'}; font-family:monospace;">${item.jp}</div>
-        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${item.mando}</div>
-      </div>
-      <span style="font-size:1.05rem;">🔊</span>
-    </div>
-  `).join('');
-}
-
-/* 情景对话与整段连播 */
-function renderDialogueTabs() {
-  const list = currentTrack === 'yue' ? YUE_DATA.dialogues : AI_DATA.dialogues;
-  const activeClass = currentTrack === 'yue' ? 'btn btn-primary-yue' : 'btn btn-primary-ai';
-  document.getElementById('dialogueTabs').innerHTML = list.map((d, idx) => `
-    <button class="${idx === currentDialogueIdx ? activeClass : 'btn'}" onclick="renderDialogue(${idx})">${d.title.split('（')[0]}</button>
-  `).join('');
-}
-
-function stopDialogueAutoPlay() {
-  isDialoguePlaying = false;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  document.querySelectorAll('.msg-row').forEach(r => r.classList.remove('playing-row'));
-  const playBtn = document.getElementById('playAllDialogueBtn');
-  if (playBtn) playBtn.textContent = '▶️ 整段连播跟读';
-}
-
-function togglePlayAllDialogue() {
-  if (isDialoguePlaying) {
-    stopDialogueAutoPlay();
-    return;
-  }
-  const list = currentTrack === 'yue' ? YUE_DATA.dialogues : AI_DATA.dialogues;
-  const d = list[currentDialogueIdx];
-  if (!d || !d.lines.length) return;
-
-  isDialoguePlaying = true;
-  const playBtn = document.getElementById('playAllDialogueBtn');
-  if (playBtn) playBtn.textContent = '⏹️ 停止连播';
-
-  let step = 0;
-  const playNext = () => {
-    if (!isDialoguePlaying || step >= d.lines.length) {
-      stopDialogueAutoPlay();
-      return;
-    }
-    document.querySelectorAll('.msg-row').forEach((r, idx) => {
-      r.classList.toggle('playing-row', idx === step);
-    });
-    const lineText = d.lines[step].yue;
-    step++;
-    speak(lineText, currentTrack, () => {
-      if (isDialoguePlaying) setTimeout(playNext, 420);
-    });
-  };
-  playNext();
-}
-
-function renderDialogue(idx) {
-  stopDialogueAutoPlay();
-  currentDialogueIdx = idx;
-  renderDialogueTabs();
-  const list = currentTrack === 'yue' ? YUE_DATA.dialogues : AI_DATA.dialogues;
-  const d = list[idx];
-  if (!d) return;
-  const speakBtnClass = currentTrack === 'ai' ? 'speak-btn ai-speak' : 'speak-btn';
-  document.getElementById('dialogueContainer').innerHTML = `
-    <div class="dialogue-header-bar">
-      <h3 style="font-size:1.05rem;">${d.title}</h3>
-      <button class="btn ${currentTrack === 'ai' ? 'btn-primary-ai' : 'btn-primary-yue'}" id="playAllDialogueBtn" onclick="togglePlayAllDialogue()">▶️ 整段连播跟读</button>
-    </div>
-    ${d.lines.map((l, i) => `
-      <div class="msg-row" id="dialogueRow_${i}">
-        <div class="msg-header">
-          <span class="speaker-badge">${l.speaker}</span>
-          <button class="${speakBtnClass}" style="margin-top:0; padding:4px 10px; font-size:0.78rem;" onclick="speak('${l.yue.replace(/'/g, "\'")}', '${currentTrack}')">🔊 朗读此句</button>
-        </div>
-        <div class="msg-yue">${l.yue}</div>
-        <div class="msg-jp">${l.jp}</div>
-        <div class="msg-zh">${l.zh}</div>
-      </div>
-    `).join('')}
-  `;
-}
-
-/* 随堂与错题测验 */
-let quizCount = 0, quizScore = 0, currentQuizItem = null, quizAnswered = false, quizPoolMode = 'ALL';
-
-function setQuizPool(mode) {
-  quizPoolMode = mode;
-  ['quizAllPoolBtn', 'quizUnmasteredPoolBtn', 'quizWrongPoolBtn'].forEach(id => {
-    document.getElementById(id).classList.remove('active');
-  });
-  const map = { ALL: 'quizAllPoolBtn', UNMASTERED: 'quizUnmasteredPoolBtn', WRONG: 'quizWrongPoolBtn' };
-  document.getElementById(map[mode]).classList.add('active');
-  quizCount = 0;
-  generateQuiz();
-}
-
-function generateQuiz() {
-  quizAnswered = false;
-  const fullSource = currentTrack === 'yue' ? YUE_DATA.vocab : AI_DATA.vocab;
-  const masteredArr = currentTrack === 'yue' ? state.yueMastered : state.aiMastered;
-  const wrongArr = currentTrack === 'yue' ? state.yueWrong : state.aiWrong;
-
-  let targetPool = fullSource;
-  if (quizPoolMode === 'UNMASTERED') {
-    targetPool = fullSource.filter(x => !masteredArr.includes(x.id));
-  } else if (quizPoolMode === 'WRONG') {
-    targetPool = fullSource.filter(x => wrongArr.includes(x.id));
-  }
-
-  document.getElementById('quizFeedback').textContent = '';
-  document.getElementById('nextQuizBtn').style.display = 'none';
-
-  if (!targetPool.length || fullSource.length < 4) {
-    document.getElementById('quizWord').textContent = quizPoolMode === 'WRONG' ? '🎉 错题本已清空！' : '🎉 当前目标词库已全部掌握！';
-    document.getElementById('quizJp').textContent = '可切换至“全库随机抽测”继续巩固';
-    document.getElementById('quizOptions').innerHTML = '';
-    return;
-  }
-
-  quizCount++;
-  document.getElementById('quizProgress').textContent = `第 ${quizCount} 题（题池 ${targetPool.length} 词）`;
-
-  currentQuizItem = targetPool[Math.floor(Math.random() * targetPool.length)];
-  const distractors = fullSource
-    .filter(x => x.id !== currentQuizItem.id)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
-  const options = [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
-
-  document.getElementById('quizWord').textContent = currentQuizItem.yue;
-  document.getElementById('quizJp').textContent = currentQuizItem.jp;
-  document.getElementById('quizOptions').innerHTML = options.map(opt => `
-    <button class="option-btn" onclick="checkAnswer(this, ${opt.id === currentQuizItem.id})">${opt.mando}</button>
-  `).join('');
-}
-
-function speakQuizWord() {
-  if (currentQuizItem) speak(currentQuizItem.yue, currentTrack);
-}
-
-function checkAnswer(btn, isCorrect) {
-  if (quizAnswered) return;
-  quizAnswered = true;
-  const wrongKey = currentTrack === 'yue' ? 'yueWrong' : 'aiWrong';
-
-  if (isCorrect) {
-    btn.classList.add('correct');
-    quizScore += 10;
-    document.getElementById('quizScore').textContent = quizScore;
-    state[wrongKey] = state[wrongKey].filter(id => id !== currentQuizItem.id);
-    saveState();
-    renderGrid();
-    document.getElementById('quizFeedback').innerHTML = `<span style="color:var(--success)">✅ 回答正确！例句：${currentQuizItem.exYue}</span>`;
-  } else {
-    btn.classList.add('wrong');
-    if (!state[wrongKey].includes(currentQuizItem.id)) {
-      state[wrongKey].push(currentQuizItem.id);
-      saveState();
-      renderGrid();
-    }
-    document.getElementById('quizFeedback').innerHTML = `<span style="color:var(--danger)">❌ 已加入错题本！正确答案：${currentQuizItem.mando}</span>`;
-  }
-  speakQuizWord();
-  document.getElementById('nextQuizBtn').style.display = 'inline-block';
-}
-
-/* 键盘快捷键 */
-document.addEventListener('keydown', (e) => {
-  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-  if (!document.getElementById('flashcards').classList.contains('active')) return;
-  if (e.code === 'ArrowRight') { e.preventDefault(); nextCard(); }
-  else if (e.code === 'ArrowLeft') { e.preventDefault(); prevCard(); }
-  else if (e.code === 'Space') { e.preventDefault(); toggleFlip(); }
-  else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); speakCurrentWord(); }
-  else if (e.key === 'e' || e.key === 'E') { e.preventDefault(); speakCurrentExample(); }
-  else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMastered(); }
-});
-
-/* 进度导出 / 导入 */
-function exportProgress() {
-  document.getElementById('backupArea').value = JSON.stringify(state);
-}
-
-function importProgress() {
-  try {
-    const raw = document.getElementById('backupArea').value.trim();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed.yueMastered) && Array.isArray(parsed.aiMastered)) {
-      state = {
-        yueMastered: parsed.yueMastered,
-        aiMastered: parsed.aiMastered,
-        yueWrong: Array.isArray(parsed.yueWrong) ? parsed.yueWrong : [],
-        aiWrong: Array.isArray(parsed.aiWrong) ? parsed.aiWrong : []
-      };
-      saveState();
-      renderCard();
-      renderGrid();
-      alert('进度导入成功！');
-    } else {
-      alert('JSON 格式不符合要求。');
-    }
-  } catch (e) {
-    alert('无法解析进度数据，请检查 JSON 格式。');
-  }
-}
-
-function resetProgress() {
-  if (!confirm('确定要清空所有粤语和 AI 英语的掌握进度与错题记录吗？')) return;
-  state = { yueMastered: [], aiMastered: [], yueWrong: [], aiWrong: [] };
-  saveState();
-  renderCard();
-  renderGrid();
-}
-
-async function loadModularData() {
-  try {
-    const [yueRes, aiRes] = await Promise.all([
-      fetch('./yue-90d.json', { cache: 'no-store' }),
-      fetch('./ai-90d.json', { cache: 'no-store' })
-    ]);
-    if (!yueRes.ok || !aiRes.ok) throw new Error('HTTP status error');
-    YUE_DATA = await yueRes.json();
-    AI_DATA = await aiRes.json();
-    localStorage.setItem('yue_90d_cache', JSON.stringify(YUE_DATA));
-    localStorage.setItem('ai_90d_cache', JSON.stringify(AI_DATA));
-    document.getElementById('dataSourceLabel').textContent =
-      `已加载 2026 旗舰版数据包：粤语 ${YUE_DATA.vocab.length} 词 / ${YUE_DATA.dialogues.length} 段对话 · AI 英语 ${AI_DATA.vocab.length} 词 / ${AI_DATA.dialogues.length} 段对话`;
-  } catch (err) {
-    const yCache = localStorage.getItem('yue_90d_cache');
-    const aCache = localStorage.getItem('ai_90d_cache');
-    if (yCache && aCache) {
-      YUE_DATA = JSON.parse(yCache);
-      AI_DATA = JSON.parse(aCache);
-      document.getElementById('dataSourceLabel').textContent = '网络加载失败，已自动切换为浏览器本地缓存的 JSON 数据包';
-    } else {
-      document.getElementById('dataSourceLabel').textContent =
-        '⚠️ 未检测到同目录的 yue-90d.json 或 ai-90d.json（请确保它们与 index.html 放在同一文件夹并通过 HTTP / GitHub Pages 访问）';
-    }
-  }
-
-  updateStats();
-  renderPhases();
-  renderFilters();
-  renderCard();
-  renderGrid();
-  renderDialogueTabs();
-  renderDialogue(0);
-  generateQuiz();
-}
-
-initVoices();
-loadModularData();
-</script>
+    switchTrack("yue");
+  </script>
 </body>
 </html>
