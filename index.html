@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>90天粵語 & AI專業英語實戰平台 v2.0</title>
+  <title>90天粵語 & AI專業英語實戰加量平台 v3.0</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -11,6 +11,8 @@
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --accent: #0d9488;
+      --vocab-bg: #f0fdf4;
+      --vocab-border: #bbf7d0;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -21,46 +23,47 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
     header {
       background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #fff;
-      padding: 20px 16px;
+      padding: 18px 16px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    h1 { font-size: 1.25rem; font-weight: 700; }
-    .badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    h1 { font-size: 1.2rem; font-weight: 700; }
+    .badge { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
     .controls {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.1fr 1.2fr;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .tabs { display: flex; gap: 8px; }
     .tab-btn {
       flex: 1;
-      padding: 9px 12px;
+      padding: 8px 10px;
       border: 1px solid rgba(255,255,255,0.25);
       background: transparent;
       color: #e2e8f0;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.9rem;
       transition: all 0.2s;
     }
     .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     select, input[type="search"] {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       background: #fff;
       color: var(--text);
     }
@@ -69,52 +72,100 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
-      margin: 18px 0;
+      margin: 16px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .progress-track { flex: 1; min-width: 200px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-track { flex: 1; min-width: 180px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-pills { display: flex; gap: 8px; }
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .vocab-term { font-size: 1.08rem; font-weight: 700; color: #0f172a; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .main-phrase { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
-    .phonetic { color: var(--primary); font-size: 0.9rem; font-family: monospace; margin-top: 4px; }
-    .translation { color: #334155; margin-top: 6px; font-size: 0.96rem; }
+    .main-phrase { font-size: 1.12rem; font-weight: 700; color: #0f172a; }
+    .phonetic { color: var(--primary); font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 3px; }
+    .translation { color: #334155; margin-top: 6px; font-size: 0.95rem; }
     .tip-box {
-      margin-top: 10px;
+      margin-top: 9px;
       background: #f1f5f9;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #475569;
     }
     .btn-speak {
       background: #eff6ff;
       color: var(--primary);
       border: 1px solid #bfdbfe;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       white-space: nowrap;
     }
     .btn-speak:hover { background: #dbeafe; }
     .dialogue-box { border-left: 4px solid var(--accent); }
-    .dialogue-line { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .dialogue-line { padding: 10px 0; border-bottom: 1px dashed var(--border); }
     .dialogue-line:last-child { border-bottom: none; }
     .speaker { font-weight: 700; color: var(--accent); margin-right: 6px; }
-    .footer-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 10px; }
+    .footer-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 10px; }
     .btn-nav {
       padding: 10px 18px;
       border-radius: 8px;
@@ -124,7 +175,7 @@
       font-weight: 600;
     }
     .btn-complete {
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 8px;
       border: none;
       background: var(--accent);
@@ -141,7 +192,7 @@
     <div class="container">
       <div class="header-top">
         <h1>粵語 & AI 專業英語 90 天實戰</h1>
-        <span class="badge">v2.0 獨立數據架構</span>
+        <span class="badge">v3.0 每日加量擴容版</span>
       </div>
       <div class="controls">
         <div class="tabs">
@@ -150,7 +201,7 @@
         </div>
         <div style="display:flex; gap:8px;">
           <select id="day-select" onchange="selectDay(this.value)"></select>
-          <input type="search" id="search-input" placeholder="搜尋關鍵字..." oninput="renderDay()" />
+          <input type="search" id="search-input" placeholder="搜尋詞彙/句型..." oninput="renderDay()" />
         </div>
       </div>
     </div>
@@ -160,10 +211,18 @@
     <div class="progress-bar-wrap">
       <div>
         <strong id="phase-label">載入中...</strong>
-        <div id="topic-label" style="font-size:0.88rem; color:var(--muted);"></div>
+        <div id="topic-label" style="font-size:0.86rem; color:var(--muted);"></div>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div id="progress-text" style="font-size:0.88rem; font-weight:600;">0 / 90 天</div>
+    </div>
+
+    <div class="mode-bar">
+      <div class="mode-pills">
+        <button class="pill-btn active" id="mode-full" onclick="setMode('full')">🔥 完整加量包 (全量)</button>
+        <button class="pill-btn" id="mode-lite" onclick="setMode('lite')">⚡ 精簡速覽 (僅句型+對話)</button>
+      </div>
+      <div id="daily-stat" style="font-size:0.84rem; color:var(--muted); font-weight:600;"></div>
     </div>
 
     <div id="content-area"></div>
@@ -176,11 +235,12 @@
   </main>
 
   <script>
-    const VERSION = "20261208-v2";
+    const VERSION = "20261208-v3-intensive";
     let currentTrack = "yue";
     let currentDay = 1;
+    let viewMode = "full";
     let datasets = { yue: null, ai: null };
-    let completed = JSON.parse(localStorage.getItem("completed_days_v2") || '{"yue":[],"ai":[]}');
+    let completed = JSON.parse(localStorage.getItem("completed_days_v3") || '{"yue":[],"ai":[]}');
 
     async function loadTrackData(track) {
       if (datasets[track]) return datasets[track];
@@ -198,6 +258,13 @@
       utter.lang = lang;
       utter.rate = lang === "en-US" ? 0.92 : 0.9;
       window.speechSynthesis.speak(utter);
+    }
+
+    function setMode(mode) {
+      viewMode = mode;
+      document.getElementById("mode-full").classList.toggle("active", mode === "full");
+      document.getElementById("mode-lite").classList.toggle("active", mode === "lite");
+      renderDay();
     }
 
     async function switchTrack(track) {
@@ -238,7 +305,7 @@
       const idx = list.indexOf(currentDay);
       if (idx === -1) list.push(currentDay);
       else list.splice(idx, 1);
-      localStorage.setItem("completed_days_v2", JSON.stringify(completed));
+      localStorage.setItem("completed_days_v3", JSON.stringify(completed));
       initDaySelector();
       renderDay();
     }
@@ -249,9 +316,15 @@
         const data = await loadTrackData(currentTrack);
         const dayObj = data.days.find(d => d.day === currentDay);
         const kw = document.getElementById("search-input").value.trim().toLowerCase();
+        const lang = currentTrack === "yue" ? "zh-HK" : "en-US";
 
         document.getElementById("phase-label").textContent = dayObj.phase;
         document.getElementById("topic-label").textContent = dayObj.topic;
+
+        const vCount = (dayObj.vocab || []).length;
+        const sCount = (dayObj.sentences || []).length;
+        const dCount = (dayObj.dialogue || []).length;
+        document.getElementById("daily-stat").textContent = `今日訓練量：${vCount} 詞彙 · ${sCount} 句型 · ${dCount} 輪對話`;
 
         const doneCount = completed[currentTrack].length;
         document.getElementById("progress-fill").style.width = `${Math.round((doneCount / 90) * 100)}%`;
@@ -262,50 +335,87 @@
         btnDone.textContent = isDone ? "★ 今日已完成" : "✓ 標記今日已完成";
         btnDone.classList.toggle("done", isDone);
 
-        const filtered = dayObj.sentences.filter(s =>
+        let html = "";
+
+        // 1. Core Vocabulary Section (shown in full mode or when searching)
+        if ((viewMode === "full" || kw) && dayObj.vocab && dayObj.vocab.length) {
+          const filteredVocab = dayObj.vocab.filter(v =>
+            !kw || JSON.stringify(v).toLowerCase().includes(kw)
+          );
+          if (filteredVocab.length) {
+            html += `<div class="section-title">📚 核心高頻詞彙 (${filteredVocab.length})</div>`;
+            html += `<div class="vocab-grid">` + filteredVocab.map(v => {
+              const term = currentTrack === "yue" ? v.yue : v.en;
+              const phonetic = currentTrack === "yue" ? v.jyutping : v.ipa;
+              const note = currentTrack === "yue" ? v.tip : v.pronunciationNote;
+              return `
+                <div class="vocab-card">
+                  <div class="card-header">
+                    <div>
+                      <div class="vocab-term">${term}</div>
+                      <div class="phonetic">${phonetic}</div>
+                    </div>
+                    <button class="btn-speak" onclick="speakText(\`${term.replace(/`/g, "")}\`, '${lang}')">🔊</button>
+                  </div>
+                  <div class="translation"><strong>${v.zh}</strong></div>
+                  <div class="tip-box">💡 ${note}</div>
+                </div>
+              `;
+            }).join("") + `</div>`;
+          }
+        }
+
+        // 2. Practical Sentences Section
+        const filteredSent = (dayObj.sentences || []).filter(s =>
           !kw || JSON.stringify(s).toLowerCase().includes(kw)
         );
-
-        let html = filtered.map(s => {
-          const mainText = currentTrack === "yue" ? s.yue : s.en;
-          const phonetic = currentTrack === "yue" ? s.jyutping : s.ipa;
-          const tip = currentTrack === "yue" ? s.tip : s.pronunciationNote;
-          const lang = currentTrack === "yue" ? "zh-HK" : "en-US";
-          return `
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="main-phrase">${mainText}</div>
-                  <div class="phonetic">${phonetic}</div>
-                </div>
-                <button class="btn-speak" onclick="speakText(\`${mainText.replace(/`/g, "")}\`, '${lang}')">🔊 朗讀</button>
-              </div>
-              <div class="translation">${s.zh}</div>
-              <div class="tip-box">💡 ${tip}</div>
-            </div>
-          `;
-        }).join("");
-
-        if (dayObj.dialogue && dayObj.dialogue.length) {
-          const lang = currentTrack === "yue" ? "zh-HK" : "en-US";
-          html += `
-            <div class="card dialogue-box">
-              <h3 style="margin-bottom:10px; font-size:1.05rem;">💬 實戰場景對話</h3>
-              ${dayObj.dialogue.map(line => {
-                const text = currentTrack === "yue" ? line.yue : line.en;
-                return `
-                  <div class="dialogue-line">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                      <div><span class="speaker">${line.speaker}:</span><strong>${text}</strong></div>
-                      <button class="btn-speak" onclick="speakText(\`${text.replace(/`/g, "")}\`, '${lang}')">🔊</button>
-                    </div>
-                    ${line.jyutping ? `<div class="phonetic">${line.jyutping}</div>` : ""}
-                    <div class="translation">${line.zh}</div>
+        if (filteredSent.length) {
+          html += `<div class="section-title">🎯 實戰核心句型 (${filteredSent.length})</div>`;
+          html += filteredSent.map(s => {
+            const mainText = currentTrack === "yue" ? s.yue : s.en;
+            const phonetic = currentTrack === "yue" ? s.jyutping : s.ipa;
+            const tip = currentTrack === "yue" ? s.tip : s.pronunciationNote;
+            return `
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="main-phrase">${mainText}</div>
+                    <div class="phonetic">${phonetic}</div>
                   </div>
-                `;
-              }).join("")}
-            </div>
-          `;
+                  <button class="btn-speak" onclick="speakText(\`${mainText.replace(/`/g, "")}\`, '${lang}')">🔊 朗讀</button>
+                </div>
+                <div class="translation">${s.zh}</div>
+                <div class="tip-box">💡 ${tip}</div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        // 3. Multi-turn Scenario Dialogue Section
+        if (dayObj.dialogue && dayObj.dialogue.length) {
+          const filteredDlg = dayObj.dialogue.filter(line =>
+            !kw || JSON.stringify(line).toLowerCase().includes(kw)
+          );
+          if (filteredDlg.length) {
+            html += `<div class="section-title">💬 實戰場景多輪對話 (${dayObj.dialogue.length} 輪)</div>`;
+            html += `
+              <div class="card dialogue-box">
+                ${dayObj.dialogue.map(line => {
+                  const text = currentTrack === "yue" ? line.yue : line.en;
+                  return `
+                    <div class="dialogue-line">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <div><span class="speaker">${line.speaker}:</span><strong>${text}</strong></div>
+                        <button class="btn-speak" onclick="speakText(\`${text.replace(/`/g, "")}\`, '${lang}')">🔊</button>
+                      </div>
+                      ${line.jyutping ? `<div class="phonetic">${line.jyutping}</div>` : ""}
+                      <div class="translation">${line.zh}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `;
+          }
         }
 
         container.innerHTML = html || `<div class="card">沒有符合搜尋條件的內容。</div>`;
