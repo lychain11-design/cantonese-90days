@@ -320,10 +320,49 @@ function saveState() {
 }
 
 function initVoices() {
+  if (!('speechSynthesis' in window)) return;
   const load = () => {
     const voices = speechSynthesis.getVoices();
-    hkVoice = voices.find(v => v.lang.toLowerCase().includes('zh-hk')) || voices.find(v => v.lang.toLowerCase().includes('yue')) || null;
-    enVoice = voices.find(v => v.lang.toLowerCase().startsWith('en-us')) || voices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+
+    // 1. 粤语：优先 Natural / Neural / Online / Google / 香港人声，其次 zh-HK / yue
+    hkVoice =
+      voices.find(v => /zh-HK/i.test(v.lang) && /Natural|Neural|Online|Google|Sinji|HiuGaai|HiuMaan/i.test(v.name)) ||
+      voices.find(v => v.lang.toLowerCase().includes('zh-hk')) ||
+      voices.find(v => v.lang.toLowerCase().includes('yue')) ||
+      null;
+
+    // 2. 英文：按自然度排序（Edge Natural > Google > macOS/iOS Enhanced/高质量人声 > 普通 en-US）
+    const preferredEn = [
+      'Aria Online (Natural)',
+      'Jenny Online (Natural)',
+      'Guy Online (Natural)',
+      'Andrew Online (Natural)',
+      'Emma Online (Natural)',
+      'Google US English',
+      'Google UK English Female',
+      'Google UK English Male',
+      'Ava (Enhanced)',
+      'Samantha (Enhanced)',
+      'Daniel (Enhanced)',
+      'Samantha',
+      'Daniel'
+    ];
+    enVoice = null;
+    for (const name of preferredEn) {
+      const hit = voices.find(v => v.name.includes(name));
+      if (hit) {
+        enVoice = hit;
+        break;
+      }
+    }
+    if (!enVoice) {
+      enVoice =
+        voices.find(v => /^en-(US|GB)/i.test(v.lang) && /Natural|Neural|Online|Google|Enhanced/i.test(v.name)) ||
+        voices.find(v => /^en-US/i.test(v.lang)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null;
+    }
+
     updateVoiceBanner();
   };
   load();
@@ -341,7 +380,7 @@ function updateVoiceBanner() {
   } else {
     banner.classList.add('ai-banner');
     status.innerHTML = enVoice
-      ? `🔊 英文发音已就绪：<strong>${enVoice.name}</strong>`
+      ? `🔊 英文真人级语音已就绪：<strong>${enVoice.name}</strong>`
       : `🔊 使用浏览器默认英文语音合成朗读`;
   }
 }
@@ -349,16 +388,24 @@ function updateVoiceBanner() {
 function speak(text, langMode = currentTrack) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const clean = String(text).replace(/\//g, ' ').replace(/\(.*?\)/g, '');
+
+  // 清理斜杠和括号注释，避免朗读器把符号或中文括注念出来
+  const clean = String(text)
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/\//g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
   const u = new SpeechSynthesisUtterance(clean);
   if (langMode === 'yue') {
-    u.lang = 'zh-HK';
+    u.lang = hkVoice ? hkVoice.lang : 'zh-HK';
     if (hkVoice) u.voice = hkVoice;
-    u.rate = 0.9;
+    u.rate = 0.92;
   } else {
-    u.lang = 'en-US';
+    u.lang = enVoice ? enVoice.lang : 'en-US';
     if (enVoice) u.voice = enVoice;
-    u.rate = 0.96;
+    u.rate = 0.94;
+    u.pitch = 1.02;
   }
   speechSynthesis.speak(u);
 }
